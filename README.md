@@ -20,9 +20,16 @@ config/
     ├── swaybg.service   # wallpaper orange.png
     └── mako.service
 bin/                     # waybar-cpu, waybar-notif, shot, rec-toggle, dll
+extras/                  # fish config + maintenance scripts (opsional)
+docs/                    # SYSTEM.md + PACKAGES.md
 wallpaper/orange.png
 install.sh
 ```
+
+## Dokumentasi
+
+- [`docs/SYSTEM.md`](docs/SYSTEM.md) — spesifikasi mesin, versi paket, service, peta config, daftar script
+- [`docs/PACKAGES.md`](docs/PACKAGES.md) — checklist paket untuk setup dari Arch bersih
 
 Semua pengaturan MangoWC ada di satu `config.conf` — tidak ada file generated, tidak ada tool tambahan.
 

@@ -1,0 +1,21 @@
+#!/usr/bin/env bash
+# Optimasi zram maksimal: kapasitas 1x RAM, resident limit 0.5x RAM,
+# kompresi idle dengan level lebih tinggi. Butuh sudo + reboot.
+set -euo pipefail
+
+sudo tee /etc/systemd/zram-generator.conf >/dev/null <<'EOF'
+[zram0]
+zram-size = ram
+zram-resident-limit = ram / 2
+compression-algorithm = zstd zstd(level=6) (type=idle)
+options = discard
+EOF
+
+sudo tee /etc/sysctl.d/99-zram-peras.conf >/dev/null <<'EOF'
+vm.swappiness=100
+vm.page-cluster=0
+EOF
+sudo sysctl --system >/dev/null
+
+echo "Config zram ditulis. Cek dengan: cat /etc/systemd/zram-generator.conf"
+echo "Lalu REBOOT, lalu: swapon --show && cat /sys/block/zram0/disksize"

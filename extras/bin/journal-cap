@@ -1,0 +1,14 @@
+#!/usr/bin/env bash
+# Batasi journald supaya nggak gede-gede di HDD.
+set -euo pipefail
+
+sudo mkdir -p /etc/systemd/journald.conf.d
+sudo tee /etc/systemd/journald.conf.d/size.conf >/dev/null <<'EOF'
+[Journal]
+SystemMaxUse=100M
+EOF
+
+sudo systemctl restart systemd-journald
+sudo journalctl --vacuum-size=100M >/dev/null 2>&1 || true
+
+echo "SELESAI. Cek: sudo journalctl --disk-usage"

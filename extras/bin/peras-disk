@@ -1,0 +1,36 @@
+#!/usr/bin/env bash
+# Optimasi I/O + boot untuk HDD (butuh sudo).
+set -euo pipefail
+
+echo "== 1/7 Bootloader timeout -> 0 (nghemat ~10 detik) =="
+sudo bootctl set-timeout 0
+
+echo "== 2/7 noatime di fstab =="
+sudo cp -a /etc/fstab /etc/fstab.bak-peras
+sudo sed -i 's/\brelatime\b/noatime/g' /etc/fstab
+
+echo "== 3/7 Initramfs ramping (buang keymap, consolefont, fsck) =="
+sudo cp -a /etc/mkinitcpio.conf /etc/mkinitcpio.conf.bak-peras
+sudo sed -i 's|^HOOKS=.*|HOOKS=(base udev autodetect microcode modconf kms keyboard block filesystems)|' /etc/mkinitcpio.conf
+sudo mkinitcpio -p linux
+
+echo "== 4/7 I/O scheduler BFQ buat HDD =="
+sudo tee /etc/udev/rules.d/60-hdd-bfq.rules >/dev/null <<'EOF'
+ACTION=="add|change", KERNEL=="sd[a-z]", ATTR{queue/scheduler}="bfq"
+EOF
+sudo udevadm control --reload-rules
+
+echo "== 5/7 Tuning zram/swappiness =="
+sudo tee /etc/sysctl.d/99-zram-peras.conf >/dev/null <<'EOF'
+vm.swappiness=100
+vm.page-cluster=0
+EOF
+sudo sysctl --system >/dev/null
+
+echo "== 6/7 Matikan vconsole-setup (~0.9s) =="
+sudo systemctl mask systemd-vconsole-setup.service
+
+echo "== 7/7 Matikan fstrim.timer (nggak perlu di HDD) =="
+sudo systemctl disable --now fstrim.timer >/dev/null 2>&1 || true
+
+echo "SELESAI. Reboot, terus cek: systemd-analyze"

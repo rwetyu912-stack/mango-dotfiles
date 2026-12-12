@@ -1,0 +1,22 @@
+#!/usr/bin/env bash
+# Pindah systemd-networkd -> NetworkManager, tetap ringan buat boot.
+set -euo pipefail
+
+echo "== 1. Matikan networkd dulu (hindari dua DHCP client) =="
+sudo systemctl disable --now systemd-networkd systemd-networkd-wait-online systemd-network-generator
+
+echo "== 2. DNS tetap pakai systemd-resolved =="
+sudo mkdir -p /etc/NetworkManager/conf.d
+sudo tee /etc/NetworkManager/conf.d/dns-systemd-resolved.conf >/dev/null <<'EOF'
+[main]
+dns=systemd-resolved
+EOF
+
+echo "== 3. Jangan biarkan NetworkManager nunggu online saat boot =="
+sudo systemctl mask NetworkManager-wait-online.service
+
+echo "== 4. Aktifkan NetworkManager =="
+sudo systemctl enable --now NetworkManager
+sudo systemctl restart NetworkManager
+
+echo "SELESAI. Cek: nmcli device status && resolvectl status && systemd-analyze"
