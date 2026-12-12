@@ -39,7 +39,7 @@ install.sh
 ## Install
 
 ```bash
-git clone https://github.com/m3tozz/mango-dotfiles.git
+git clone https://github.com/rwetyu912-stack/mango-dotfiles.git
 cd mango-dotfiles
 chmod +x install.sh
 ./install.sh
