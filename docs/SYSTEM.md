@@ -93,6 +93,6 @@ cp extras/bin/* ~/.local/bin/ && chmod +x ~/.local/bin/*
 ## Catatan
 
 - Config MangoWC dibuat standalone di satu file `config/mango/config.conf` — tidak ada file generated.
-- `shot` membutuhkan `grim` (+ `slurp` untuk mode `window`/`select`). Di mesin audit belum terpasang, jadi pasang dulu di mesin baru.
+- `shot` membutuhkan `grim` (+ `slurp` untuk mode `window`/`select`). Sudah terpasang di mesin ini (`grim 1.5.0-2`, `slurp 1.5.0-2`) dan sudah ditest.
 - Path di repo ditulis dengan `/home/topi`; `install.sh` otomatis menggantinya ke `$HOME`.
 - Wallpaper aktif: `~/wallpaper/orange.png`, dijalankan `swaybg -m fill`.
