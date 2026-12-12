@@ -4,6 +4,8 @@ Kumpulan config desktop **MangoWC + Waybar + Mako** dengan tema flat warna **ora
 
 Tinggal clone, jalankan `install.sh`, dan desktop langsung jadi. 🧡
 
+Maintained by [@rwetyu912-stack](https://github.com/rwetyu912-stack).
+
 ## Isi
 
 ```
