@@ -1,0 +1,137 @@
+/* Waybar flat — warna sinkron dari wallpaper orange.png */
+* {
+    font-family: "JetBrainsMono Nerd Font", sans-serif;
+    font-size: 13px;
+    font-weight: 700;
+    border: none;
+    border-radius: 0;
+    min-height: 0;
+}
+
+window#waybar {
+    background-color: rgba(45, 18, 10, 1);
+    color: #f3e3d7;
+    border: none;
+    border-radius: 0;
+    box-shadow: none;
+}
+
+#workspaces {
+    margin: 0;
+    padding: 0;
+}
+
+#workspaces button {
+    font-weight: 700;
+    padding: 0 3px;
+    min-width: 16px;
+    margin: 0;
+    border: none;
+    border-bottom: 2px solid transparent;
+    border-radius: 0;
+    background-color: transparent;
+    color: #e8810c;
+    transition: none;
+}
+
+#workspaces button:hover {
+    background-color: #692202;
+    color: #f3e3d7;
+}
+
+/* Workspace aktif: cukup angka berwarna + garis, tanpa kotak */
+#workspaces button.active {
+    background-color: transparent;
+    color: #e8810c;
+    border-bottom: 2px solid #e8810c;
+}
+
+#workspaces button.urgent {
+    background-color: #ff8c69;
+    color: #2d120a;
+}
+
+#workspaces button.empty {
+    color: #9c7a68;
+}
+
+#window {
+    padding: 0 6px;
+    margin: 0;
+    color: #f3e3d7;
+    background-color: transparent;
+}
+
+#custom-user {
+    padding: 0 6px;
+    margin: 0;
+    color: #e8810c;
+    background-color: transparent;
+}
+
+#custom-logo {
+    padding: 0 12px;
+    margin: 0;
+    color: #e8810c;
+    background-color: transparent;
+}
+
+/* network & notif sengaja tanpa garis bawah */
+#network {
+    padding: 0 12px;
+    margin: 0;
+    color: #f3e3d7;
+    background-color: transparent;
+}
+
+#network.disconnected {
+    color: #ff8c69;
+}
+
+#custom-notif {
+    padding: 0 12px;
+    margin: 0;
+    color: #e8810c;
+    background-color: transparent;
+}
+
+#custom-sep0,
+#custom-sep1,
+#custom-sep2,
+#custom-sep3,
+#custom-sep4,
+#custom-sep-user {
+    padding: 0 5px;
+    margin: 0;
+    font-size: 9px;
+    font-weight: 400;
+    color: #a07d68;
+    background-color: transparent;
+}
+
+/* Garis bawah tiga warna, teks mengikuti warna garisnya */
+#custom-kernel,
+#custom-cpu,
+#memory,
+#clock {
+    padding: 0 10px;
+    margin: 0;
+    border-bottom: 2px solid #e8810c;
+    color: #e8810c;
+    background-color: transparent;
+}
+
+#memory {
+    color: #dcbba9;
+    border-bottom-color: #dcbba9;
+}
+
+#custom-cpu {
+    color: #dcbba9;
+    border-bottom-color: #dcbba9;
+}
+
+#clock {
+    color: #f3e3d7;
+    border-bottom-color: #f3e3d7;
+}

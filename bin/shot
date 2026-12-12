@@ -1,0 +1,13 @@
+#!/usr/bin/env bash
+# Screenshot via DMS + notifikasi lewat mako.
+set -u
+mode="${1:-}"
+
+if [[ -n "$mode" ]]; then
+    meta=$(dms screenshot "$mode" --json 2>/dev/null)
+else
+    meta=$(dms screenshot --json 2>/dev/null)
+fi
+
+path=$(printf '%s' "$meta" | python3 -c 'import json,sys; print(json.load(sys.stdin).get("path",""))' 2>/dev/null || true)
+notify-send "Screenshot" "${path:-tersimpan}" >/dev/null 2>&1

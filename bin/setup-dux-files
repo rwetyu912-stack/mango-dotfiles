@@ -1,0 +1,32 @@
+#!/usr/bin/env bash
+# Pasang Dux Files (dfiles) dan jadikan file manager utama + integrasi DMS.
+set -euo pipefail
+
+SETTINGS="$HOME/.config/dms/settings.json"
+
+echo "== 1/4 Install dux-files-bin dari AUR =="
+paru -S dux-files-bin
+
+echo "== 2/4 Aktifkan dfiles sebagai service user =="
+systemctl --user enable --now dfiles
+
+echo "== 3/4 Jadikan default file manager =="
+xdg-mime default dev.duxlabs.files.desktop inode/directory
+
+echo "== 4/4 DMS trash dibuka pakai dfiles =="
+python3 - "$SETTINGS" <<'PY'
+import sys
+from pathlib import Path
+p = Path(sys.argv[1])
+s = p.read_text()
+s = s.replace('"trashFileManager": "nemo"', '"trashFileManager": "custom"')
+s = s.replace('"trashCustomCommand": ""', '"trashCustomCommand": "dfiles trash:///"')
+p.write_text(s)
+PY
+
+dms restart
+
+echo "SELESAI. Verifikasi:"
+echo "  dfiles version"
+echo "  xdg-mime query default inode/directory"
+echo "  systemctl --user status dfiles"
