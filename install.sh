@@ -56,10 +56,6 @@ install_text "config/mako/config" "$HOME/.config/mako/config"
 
 # --- MangoWM ---
 install_text "config/mango/config.conf" "$HOME/.config/mango/config.conf"
-install_text "config/mango/user.conf"   "$HOME/.config/mango/user.conf"
-for f in "$REPO_DIR"/config/mango/dms/*.conf; do
-    install_text "config/mango/dms/$(basename "$f")" "$HOME/.config/mango/dms/$(basename "$f")"
-done
 
 # --- Service systemd user ---
 for svc in waybar swaybg mako; do
@@ -69,7 +65,7 @@ done
 # --- Scripts ---
 for name in waybar-cpu waybar-notif waybar-window waybar-focus \
             rec-toggle clip-show powermenu shot vol-osd sddm-sync \
-            setup-dux-files setup-qylock; do
+            setup-qylock; do
     install_bin "$name"
 done
 
@@ -87,4 +83,4 @@ else
     warn "  systemctl --user daemon-reload && systemctl --user enable --now waybar.service mako.service swaybg.service"
 fi
 
-log "Selesai! Sesuaikan dms/outputs.conf & dms/input.conf kalau hardware beda."
+log "Selesai! Sesuaikan config/mango/config.conf kalau hardware/keybind beda."

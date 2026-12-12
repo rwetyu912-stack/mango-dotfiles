@@ -14,18 +14,17 @@ config/
 │   ├── config.jsonc     # layout: user │ workspaces │ window … network │ notif │ kernel │ cpu │ ram │ clock
 │   └── style.css        # flat, separator │ pendek di tengah, opacity 1
 ├── mako/config          # notifikasi warna orange
-├── mango/
-│   ├── config.conf
-│   ├── user.conf        # blur, flat border, keybind user
-│   └── dms/             # binds, colors, cursor, input, layout, outputs, windowrules
+├── mango/config.conf    # config MangoWC standalone: warna, input, blur, keybind
 └── systemd/user/
     ├── waybar.service
     ├── swaybg.service   # wallpaper orange.png
     └── mako.service
-bin/                     # waybar-cpu, waybar-notif, waybar-window, rec-toggle, dll
+bin/                     # waybar-cpu, waybar-notif, shot, rec-toggle, dll
 wallpaper/orange.png
 install.sh
 ```
+
+Semua pengaturan MangoWC ada di satu `config.conf` — tidak ada file generated, tidak ada tool tambahan.
 
 ## Palet warna (dari `orange.png`)
 
@@ -37,13 +36,14 @@ install.sh
 | Hover | `#692202` |
 | Muted (CPU/RAM) | `#dcbba9` |
 | Separator | `#a07d68` |
+| Border MangoWC | `0xa07d68ff` |
+| Focus MangoWC | `0xe8810cff` |
 
 ## Install
 
 ```bash
 git clone https://github.com/rwetyu912-stack/mango-dotfiles.git
 cd mango-dotfiles
-chmod +x install.sh
 ./install.sh
 ```
 
@@ -58,16 +58,16 @@ Script ini akan:
 
 ## Dependensi
 
-- `waybar`, `mako`, `swaybg`
-- `mangowc` / MangoWC + DMS
+- `waybar`, `mako`, `swaybg`, `mangowc`
 - Font: **JetBrainsMono Nerd Font**
+- Screenshot: `grim` + `slurp`
 - Script pendukung: `wf-recorder`, `wl-copy`, `librewolf`, `thunar`, `foot`, `makoctl`, `python3`
 
 ## Penyesuaian di mesin baru
 
-- `config/mango/dms/outputs.conf` — monitor/output (kosong di mesin ini, auto)
-- `config/mango/dms/input.conf` — device input (bisa beda di laptop)
-- `config/mango/user.conf` — keybind & app favorit (browser, terminal, file manager)
+- `config/mango/config.conf` — keybind, warna, input/trackpad, app favorit
+- `config/waybar/config.jsonc` — modul & format bar
+- `config/waybar/style.css` — warna & separator
 - `wallpaper/orange.png` — ganti kalau mau wallpaper lain, lalu sesuaikan `config/systemd/user/swaybg.service`
 
 ## Update nanti

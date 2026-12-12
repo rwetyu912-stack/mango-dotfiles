@@ -1,18 +1,14 @@
 #!/usr/bin/env bash
-# Sync wallpaper + aksen warna DMS ke theme SDDM qylock (butuh sudo).
+# Sync wallpaper + aksen orange ke theme SDDM qylock (butuh sudo).
 set -euo pipefail
 
 SRC="$HOME/.local/share/qylock-material-you-dark"
 SYS="/usr/share/sddm/themes/material-you-dark"
-COLORS="$HOME/.config/mango/dms/colors.conf"
-WALL="$HOME/wallpaper/WMmango.png"
-
-# Ambil focus_color dari DMS (0xAARRGGBB -> #RRGGBB)
-focus=$(grep -oE 'focus_color[[:space:]]*=[[:space:]]*0x[0-9a-fA-F]+' "$COLORS" 2>/dev/null | tail -1 | sed 's/.*0x//' | cut -c3-8)
-accent="#${focus:-e1c46d}"
+WALL="$HOME/wallpaper/orange.png"
+ACCENT="#e8810c"
 
 cp "$WALL" "$SRC/bg.png"
-sed -i "s/#e1c46d/$accent/g" "$SRC/Main.qml" "$SRC/theme.conf" 2>/dev/null || true
+sed -i "s/#e1c46d/$ACCENT/g" "$SRC/Main.qml" "$SRC/theme.conf" 2>/dev/null || true
 
 sudo cp -r "$SRC"/. "$SYS/"
-echo "SDDM theme synced: aksen $accent + wallpaper $(basename "$WALL")"
+echo "SDDM theme synced: aksen $ACCENT + wallpaper $(basename "$WALL")"
