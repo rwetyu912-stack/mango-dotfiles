@@ -17,13 +17,15 @@ sudo pacman -S --needed \
 
 > `grim` dan `slurp` dipakai `bin/shot`. `wl-clipboard` (`wl-paste`/`wl-copy`) dipakai `clip-show` dan emoji picker.
 
-## AUR (via paru)
+## AUR / manual (via paru)
 
 ```bash
 paru -S --needed \
-  paru-bin librewolf localsend-bin \
+  paru-bin localsend-bin \
   papirus-folders pcsx2-latest-bin
 ```
+
+> `librewolf` **bukan** AUR — paketnya tersedia di repo official `extra`. `paru-bin` adalah paket AUR yang menyediakan command `paru`.
 
 ## Font
 
@@ -43,6 +45,53 @@ sudo pacman -S --needed \
   yazi rembg qt6-5compat   # yazi, rmbg, tema SDDM qylock
 ```
 
+## Asal paket (hasil audit)
+
+Total **717 paket**:
+
+| Sumber | Jumlah | Keterangan |
+|---|---|---|
+| `core` | 195 | paket dasar sistem |
+| `extra` | 510 | termasuk semua paket desktop di atas |
+| `multilib` | 8 | library 32-bit (Steam, wine, dst) |
+| AUR / manual | 4 | `paru-bin`, `localsend-bin`, `papirus-folders`, `pcsx2-latest-bin` |
+
+Repo yang aktif di `/etc/pacman.conf`: `core`, `extra`, `multilib`. Orphan: tidak ada.
+
+Cek asal paket:
+
+```bash
+pacman -Qn          # paket dari repo official
+pacman -Qm          # paket asing (AUR / manual)
+pacman -Sl          # daftar paket per repo
+```
+
+Contoh: `waybar`, `mako`, `mangowm`, `swaybg`, `foot`, `fuzzel`, `grim`, `slurp`, `matugen`, `librewolf`, `fish`, `ttf-jetbrains-mono-nerd` semuanya dari `extra`.
+
+## Flatpak
+
+Flatpak 1.18.6 terpasang, dengan satu remote:
+
+| Remote | URL | Scope |
+|---|---|---|
+| `flathub` | `https://dl.flathub.org/repo/` | system |
+
+Aplikasi Flatpak yang terpasang:
+
+| App | Versi | Origin |
+|---|---|---|
+| `org.vinegarhq.Sober` (Sober) | 1.8.0 | flathub |
+
+Runtime yang ikut ke-install (total ~4.1 GB di `/var/lib/flatpak`): `org.freedesktop.Platform`, `org.freedesktop.Platform.Compat.i386`, `org.freedesktop.Platform.GL.default` (beberapa versi Mesa 26.2.7/26.2.8 + Extra + GL32), `org.freedesktop.Platform.amd.amf`, `codecs-extra`, `org.gnome.Platform` 51, `org.kde.Platform`, `org.kde.KStyle.Adwaita`.
+
+Bersihkan runtime yang nggak dipakai:
+
+```bash
+sudo flatpak uninstall --unused
+```
+
+Service user yang terkait: `flatpak-portal.service`, `flatpak-session-helper.service`, `flatpak-oci-authenticator.service` (static, otomatis).
+
 ## Verifikasi cepat
 
 ```bash
@@ -51,4 +100,5 @@ waybar --version
 mako --version
 swaybg --version
 pgrep -a swaybg   # harus showing ~/wallpaper/orange.png
+flatpak list --app
 ```

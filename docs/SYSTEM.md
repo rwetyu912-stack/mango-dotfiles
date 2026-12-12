@@ -12,8 +12,16 @@ Hasil audit mesin yang dipakai untuk menyusun repo ini. Dipakai sebagai referens
 | GPU | AMD/ATI Oland XT (Radeon HD 8670 / R5 340X / R7 250–350) |
 | Monitor | `DP-1`, 1366x768 |
 | Session | Wayland, `XDG_CURRENT_DESKTOP=mango` |
+| Hostname | `malas` |
 | User | `topi` / `/home/topi` |
 | Shell | Fish 4.9.3 |
+| Timezone | `Asia/Jakarta` |
+| Locale | `en_US.UTF-8` |
+| Display manager | SDDM 0.21.0-7 |
+| GPU driver | `amdgpu` (kernel) |
+| Audio | PipeWire 1.6.12-1 + WirePlumber 0.5.19-1 |
+| Memori | 7.7 GiB |
+| Disk `/` | 465 GB (427 GB free saat audit) |
 
 ## Software desktop
 
@@ -34,7 +42,9 @@ Hasil audit mesin yang dipakai untuk menyusun repo ini. Dipakai sebagai referens
 | ttf-jetbrains-mono-nerd | 3.5.1-2 |
 | sddm | 0.21.0-7 |
 
-AUR: `localsend-bin`, `papirus-folders`, `paru-bin`, `pcsx2-latest-bin`.
+**Asal paket:** 717 paket total — 195 dari `core`, 510 dari `extra`, 8 dari `multilib`, 4 dari AUR/manual (`paru-bin`, `localsend-bin`, `papirus-folders`, `pcsx2-latest-bin`). Semua paket desktop di tabel di atas berasal dari `extra`, termasuk `librewolf`. Detail di [`PACKAGES.md`](PACKAGES.md).
+
+**Flatpak:** 1.18.6, remote `flathub` (system). Satu aplikasi: `org.vinegarhq.Sober` 1.8.0. Runtime ~4.1 GB di `/var/lib/flatpak`.
 
 ## Service
 
@@ -96,3 +106,4 @@ cp extras/bin/* ~/.local/bin/ && chmod +x ~/.local/bin/*
 - `shot` membutuhkan `grim` (+ `slurp` untuk mode `window`/`select`). Sudah terpasang di mesin ini (`grim 1.5.0-2`, `slurp 1.5.0-2`) dan sudah ditest.
 - Path di repo ditulis dengan `/home/topi`; `install.sh` otomatis menggantinya ke `$HOME`.
 - Wallpaper aktif: `~/wallpaper/orange.png`, dijalankan `swaybg -m fill`.
+- Emoji picker: `Super + .` → `rofimoji --selector fuzzel --action copy --clipboarder wl-copy`.
