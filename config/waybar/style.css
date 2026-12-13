@@ -137,7 +137,7 @@ window#waybar {
     border-bottom-color: #cb5902;
 }
 
-#layout {
+#custom-host {
     padding: 0 8px;
     color: #e8810c;
     background-color: transparent;

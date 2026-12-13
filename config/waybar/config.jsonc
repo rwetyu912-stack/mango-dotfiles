@@ -10,7 +10,7 @@
         "custom/sep-user",
         "mango/workspaces",
         "custom/sep5",
-        "mango/layout",
+        "custom/host",
         "custom/sep6",
         "mango/window"
     ],
@@ -42,9 +42,11 @@
         "max-length": 30
     },
 
-    "mango/layout": {
-        "format": "{}",
-        "tooltip": true
+    "custom/host": {
+        "exec": "echo \"$(whoami)@$(uname -n) ~\"",
+        "format": "{text}",
+        "interval": 3600,
+        "tooltip": false
     },
 
     "custom/user": {

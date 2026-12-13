@@ -92,7 +92,7 @@ Script ini akan:
 - Screenshot (`Super+S` dll) tersimpan di `~/Pictures/Screenshots/` dan otomatis masuk clipboard (`image/png`) — tinggal `Ctrl+V`
 - Tema sistem ikut sinkron: fuzzel (juga dipakai rofimoji), foot, GTK3/4, Mako, dan border MangoWC pakai palet `orange.png` yang sama
 - Border jendela dimatikan (`border_px=0`) — nggak ada ring di sekitar program
-- Widget inisial layout (module `mango/layout`) tetap tampil di Waybar kiri, antara workspace & window, dipisah separator `│`. Baca-only — nggak ada bind/script ganti layout.
+- Widget `custom/host` (`user@host ~`, tanpa `>`) tampil di Waybar kiri, antara workspace & window, dipisah separator `│`. Dinamis dari `whoami` + `uname -n`.
 - Folder Thunar (Papirus-Dark) diwarnai orange lewat `bin/papirus-orange` — tanpa sudo, theme disalin ke `~/.local/share/icons/`
 - Fuzzel menyembunyikan entri `qv4l2`, `qvidcap`, `xgps`, `xgpsspeed`, `lstopo`, `Foot`, `Foot Client`, `Foot Server` lewat override `NoDisplay=true` di `~/.local/share/applications/`
 
