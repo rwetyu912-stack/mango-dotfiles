@@ -55,7 +55,7 @@ install_text "config/waybar/style.css"   "$HOME/.config/waybar/style.css"
 install_text "config/mako/config" "$HOME/.config/mako/config"
 
 # --- Sembunyikan launcher yang nggak dipakai dari Fuzzel ---
-for desktop in lstopo qv4l2 qvidcap xgps xgpsspeed; do
+for desktop in lstopo qv4l2 qvidcap xgps xgpsspeed foot footclient foot-server; do
     install_text "config/applications/$desktop.desktop" \
                  "$HOME/.local/share/applications/$desktop.desktop"
 done
