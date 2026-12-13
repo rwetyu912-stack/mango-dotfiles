@@ -52,6 +52,10 @@ All MangoWC settings live in a single `config.conf` — no generated files, no e
 | Separator | `#a07d68` |
 | MangoWC border | `0xa07d68ff` |
 | MangoWC focus | `0xe8810cff` |
+| Right widgets — kernel | `#e8810c` |
+| Right widgets — CPU | `#e37a0d` |
+| Right widgets — RAM | `#d8670a` |
+| Right widgets — clock | `#cb5902` |
 
 ## Install
 

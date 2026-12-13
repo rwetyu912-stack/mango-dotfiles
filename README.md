@@ -52,6 +52,10 @@ Semua pengaturan MangoWC ada di satu `config.conf` — tidak ada file generated,
 | Separator | `#a07d68` |
 | Border MangoWC | `0xa07d68ff` |
 | Focus MangoWC | `0xe8810cff` |
+| Widget kanan — kernel | `#e8810c` |
+| Widget kanan — CPU | `#e37a0d` |
+| Widget kanan — RAM | `#d8670a` |
+| Widget kanan — clock | `#cb5902` |
 
 ## Install
 
