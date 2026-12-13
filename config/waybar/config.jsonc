@@ -5,6 +5,7 @@
     "spacing": 0,
 
     "modules-left": [
+        "custom/sep7",
         "custom/user",
         "custom/sep-user",
         "mango/workspaces",
@@ -24,7 +25,8 @@
         "custom/sep3",
         "memory",
         "custom/sep4",
-        "clock"
+        "clock",
+        "custom/sep8"
     ],
 
     "mango/workspaces": {
@@ -83,6 +85,16 @@
     },
 
     "custom/sep6": {
+        "format": "│",
+        "tooltip": false
+    },
+
+    "custom/sep7": {
+        "format": "│",
+        "tooltip": false
+    },
+
+    "custom/sep8": {
         "format": "│",
         "tooltip": false
     },
