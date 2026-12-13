@@ -40,6 +40,8 @@ Output yang diharapkan: `JetBrainsMonoNerdFont-Regular.ttf`.
 
 ## Umbriel v1 (varian rewrite)
 
+Config Umbriel ada di repo terpisah: [`umbriel-dotfiles`](https://github.com/rwetyu912-stack/umbriel-dotfiles).
+
 Belum ada di repo official Arch — pasang dari AUR:
 
 ```bash
