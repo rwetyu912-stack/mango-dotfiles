@@ -6,8 +6,6 @@
 
     "modules-left": [
         "custom/sep7",
-        "custom/user",
-        "custom/sep-user",
         "mango/workspaces",
         "custom/sep5",
         "custom/host",
@@ -47,11 +45,6 @@
         "format": "{text}",
         "interval": 3600,
         "tooltip": false
-    },
-
-    "custom/user": {
-        "exec": "whoami",
-        "interval": 3600
     },
 
     "custom/kernel": {
@@ -97,11 +90,6 @@
     },
 
     "custom/sep8": {
-        "format": "│",
-        "tooltip": false
-    },
-
-    "custom/sep-user": {
         "format": "│",
         "tooltip": false
     },
