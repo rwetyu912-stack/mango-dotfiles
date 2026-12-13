@@ -8,14 +8,10 @@
         "custom/user",
         "custom/sep-user",
         "mango/workspaces",
-        "custom/sep0",
-        "mango/window"
-    ],
-
-    "modules-center": [
         "custom/sep5",
         "mango/layout",
-        "custom/sep6"
+        "custom/sep6",
+        "mango/window"
     ],
 
     "modules-right": [
@@ -46,12 +42,6 @@
 
     "mango/layout": {
         "format": "{}",
-        "format-T": "TILE",
-        "format-S": "SCRL",
-        "format-M": "STCK",
-        "format-G": "GRID",
-        "format-K": "DECK",
-        "format-DW": "DWDL",
         "tooltip": true
     },
 
@@ -65,11 +55,6 @@
         "format": " {text}",
         "tooltip-format": "{text}",
         "interval": 3600
-    },
-
-    "custom/sep0": {
-        "format": "│",
-        "tooltip": false
     },
 
     "custom/sep1": {

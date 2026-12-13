@@ -83,7 +83,7 @@ done
 # --- Scripts ---
 for name in waybar-cpu waybar-notif waybar-window waybar-focus \
             rec-toggle clip-show powermenu shot vol-osd sddm-sync \
-            setup-qylock papirus-orange; do
+            setup-qylock papirus-orange setlayout-all; do
     install_bin "$name"
 done
 

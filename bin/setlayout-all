@@ -1,0 +1,40 @@
+#!/usr/bin/env bash
+# Terapkan layout ke SEMUA tag di monitor aktif (mmsg setlayout cuma 1 tag).
+# Usage: setlayout-all <nama|cycle>
+set -euo pipefail
+
+command -v mmsg >/dev/null 2>&1 || { echo "mmsg tidak ditemukan" >&2; exit 1; }
+target="${1:?Usage: setlayout-all <tile|scroller|monocle|grid|deck|dwindle|cycle>}"
+
+SNAPSHOT=$(mmsg get all-tags 2>/dev/null)
+read -r count original < <(printf '%s' "$SNAPSHOT" | python3 -c '
+import json,sys
+d=json.load(sys.stdin)
+tags=d["all_tags"][0]["tags"]
+active=next((t["index"] for t in tags if t["is_active"]), 1)
+print(len(tags), active)
+')
+
+if [[ "$target" == "cycle" ]]; then
+    current=$(printf '%s' "$SNAPSHOT" | python3 -c '
+import json,sys
+d=json.load(sys.stdin)
+print(next((t["layout"] for t in d["all_tags"][0]["tags"] if t["is_active"]), "T"))
+')
+    cycle=(T S M G K DW)
+    idx=0
+    for i in "${!cycle[@]}"; do [[ "${cycle[$i]}" == "$current" ]] && idx=$((i+1)); done
+    (( idx >= ${#cycle[@]} )) && idx=0
+    case "${cycle[$idx]}" in
+        T) target=tile;; S) target=scroller;; M) target=monocle;;
+        G) target=grid;; K) target=deck;; DW) target=dwindle;;
+    esac
+fi
+
+for ((i=1; i<=count; i++)); do
+    mmsg dispatch "view,$i" >/dev/null
+    mmsg dispatch "setlayout,$target" >/dev/null
+done
+
+mmsg dispatch "view,$original" >/dev/null
+echo "Layout '$target' diterapkan ke $count tag (kembali ke tag $original)"
