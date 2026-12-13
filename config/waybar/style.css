@@ -55,6 +55,12 @@ window#waybar {
     color: #b98567;
 }
 
+/* Workspace baru: kosong tapi aktif → tetap abu-abu */
+#workspaces button.active.empty {
+    color: #b98567;
+    border-bottom-color: #b98567;
+}
+
 #window {
     padding: 0 6px;
     margin: 0;
@@ -88,7 +94,6 @@ window#waybar {
 #custom-sep4,
 #custom-sep5,
 #custom-sep6,
-#custom-sep7,
 #custom-sep8 {
     padding: 0 5px;
     margin: 0;

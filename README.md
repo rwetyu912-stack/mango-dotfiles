@@ -93,6 +93,7 @@ Script ini akan:
 - Tema sistem ikut sinkron: fuzzel (juga dipakai rofimoji), foot, GTK3/4, Mako, dan border MangoWC pakai palet `orange.png` yang sama
 - Border jendela dimatikan (`border_px=0`) — nggak ada ring di sekitar program
 - Widget `custom/host` (`user@host ~`, tanpa `>`) tampil di Waybar kiri, antara workspace & window, dipisah separator `│`. Dinamis dari `whoami` + `uname -n`.
+- Workspace: yang kosong disembunyikan (`hide-empty: true`), kecuali yang sedang aktif — jadi angka baru (mis. `3`) muncul abu-abu saat kamu pindah ke sana, lalu hilang lagi kalau ditinggalkan. Separator di kiri workspace sudah dihapus.
 - Folder Thunar (Papirus-Dark) diwarnai orange lewat `bin/papirus-orange` — tanpa sudo, theme disalin ke `~/.local/share/icons/`
 - Fuzzel menyembunyikan entri `qv4l2`, `qvidcap`, `xgps`, `xgpsspeed`, `lstopo`, `Foot`, `Foot Client`, `Foot Server` lewat override `NoDisplay=true` di `~/.local/share/applications/`
 
