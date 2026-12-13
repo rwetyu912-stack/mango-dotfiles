@@ -89,6 +89,7 @@ The script will:
 - `config/waybar/style.css` — colors and separators
 - `wallpaper/orange.png` — swap for another wallpaper, then update `config/systemd/user/swaybg.service`
 - Screenshots (`Super+S`, etc.) are saved to `~/Pictures/Screenshots/` and auto-copied to the clipboard as `image/png` — just press `Ctrl+V`
+- System theme is synced too: fuzzel (also used by rofimoji), foot, GTK3/4, Mako, and MangoWC borders share the same `orange.png` palette
 
 ## Updating later
 

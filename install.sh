@@ -54,6 +54,16 @@ install_text "config/waybar/style.css"   "$HOME/.config/waybar/style.css"
 # --- Mako ---
 install_text "config/mako/config" "$HOME/.config/mako/config"
 
+# --- Theme sistem: fuzzel (juga dipakai rofimoji), foot, GTK ---
+install_text "config/fuzzel/fuzzel.ini" "$HOME/.config/fuzzel/fuzzel.ini"
+install_text "config/foot/foot.ini" "$HOME/.config/foot/foot.ini"
+install_text "config/foot/orange-colors.ini" "$HOME/.config/foot/orange-colors.ini"
+install_text "config/gtk-3.0/settings.ini" "$HOME/.config/gtk-3.0/settings.ini"
+install_text "config/gtk-3.0/gtk.css" "$HOME/.config/gtk-3.0/gtk.css"
+install_text "config/gtk-3.0/orange-colors.css" "$HOME/.config/gtk-3.0/orange-colors.css"
+install_text "config/gtk-4.0/settings.ini" "$HOME/.config/gtk-4.0/settings.ini"
+install_text "config/gtk-4.0/gtk.css" "$HOME/.config/gtk-4.0/gtk.css"
+
 # --- MangoWM ---
 install_text "config/mango/config.conf" "$HOME/.config/mango/config.conf"
 

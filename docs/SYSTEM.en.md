@@ -63,6 +63,9 @@ All desktop services in this repo are `enabled` — they start on every login, a
 | `config/waybar/config.jsonc` | `~/.config/waybar/config.jsonc` |
 | `config/waybar/style.css` | `~/.config/waybar/style.css` |
 | `config/mako/config` | `~/.config/mako/config` |
+| `config/fuzzel/fuzzel.ini` | `~/.config/fuzzel/fuzzel.ini` (also used by rofimoji) |
+| `config/foot/*` | `~/.config/foot/` |
+| `config/gtk-3.0/*`, `config/gtk-4.0/*` | `~/.config/gtk-3.0/`, `~/.config/gtk-4.0/` |
 | `config/mango/config.conf` | `~/.config/mango/config.conf` |
 | `config/systemd/user/*.service` | `~/.config/systemd/user/` |
 | `bin/*` | `~/.local/bin/` |
