@@ -69,13 +69,6 @@ window#waybar {
     background-color: transparent;
 }
 
-#custom-logo {
-    padding: 0 12px;
-    margin: 0;
-    color: #e8810c;
-    background-color: transparent;
-}
-
 /* network & notif sengaja tanpa garis bawah */
 #network {
     padding: 0 12px;

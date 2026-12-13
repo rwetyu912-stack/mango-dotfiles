@@ -5,7 +5,6 @@
     "spacing": 0,
 
     "modules-left": [
-        "custom/logo",
         "custom/user",
         "custom/sep-user",
         "mango/workspaces",
@@ -83,7 +82,7 @@
 
     "custom/cpu": {
         "exec": "/home/topi/.local/bin/waybar-cpu",
-        "format": "󰍛 {text}",
+        "format": " {text}",
         "interval": 3
     },
 
@@ -98,11 +97,6 @@
         "interval": 2,
         "on-click": "makoctl dismiss --all",
         "on-click-right": "makoctl restore"
-    },
-
-    "custom/logo": {
-        "text": "",
-        "tooltip": "Arch Linux / MangoWC"
     },
 
     "network": {
