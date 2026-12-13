@@ -37,6 +37,7 @@ install.sh
 - [`docs/SYSTEM.md`](docs/SYSTEM.md) — spesifikasi mesin, versi paket, service, peta config, daftar script
 - [`docs/PACKAGES.md`](docs/PACKAGES.md) — checklist paket untuk setup dari Arch bersih
 - [`umbriel-dotfiles`](https://github.com/rwetyu912-stack/umbriel-dotfiles) — rewrite untuk Umbriel v1 (repo terpisah)
+- [`opencode-memory`](https://github.com/rwetyu912-stack/opencode-memory) — arsip memory + chat OpenCode (`restore.sh`)
 
 Semua pengaturan MangoWC ada di satu `config.conf` — tidak ada file generated, tidak ada tool tambahan.
 

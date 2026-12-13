@@ -37,6 +37,7 @@ install.sh
 - [`docs/SYSTEM.en.md`](docs/SYSTEM.en.md) — machine specs, package versions, services, config map, script list
 - [`docs/PACKAGES.en.md`](docs/PACKAGES.en.md) — package checklist for a fresh Arch install
 - [`umbriel-dotfiles`](https://github.com/rwetyu912-stack/umbriel-dotfiles) — Umbriel v1 rewrite (separate repo)
+- [`opencode-memory`](https://github.com/rwetyu912-stack/opencode-memory) — OpenCode memory + chat archive (`restore.sh`)
 
 All MangoWC settings live in a single `config.conf` — no generated files, no extra tooling.
 
