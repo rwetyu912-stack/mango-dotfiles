@@ -1,5 +1,7 @@
 # mango-dotfiles
 
+[![Arch Linux](https://img.shields.io/badge/Arch%20Linux-rolling-1794d5?logo=archlinux&logoColor=white)](https://archlinux.org/) [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+
 Kumpulan config desktop **MangoWC + Waybar + Mako** dengan tema flat warna **orange** (sinkron dari `orange.png`), plus varian **rewrite untuk Umbriel v1** (compositor dari Noctalia).
 
 Tinggal clone, jalankan `install.sh`, dan desktop langsung jadi. 🧡
