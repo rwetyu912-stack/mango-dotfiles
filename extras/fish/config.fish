@@ -13,6 +13,7 @@ if status is-interactive
     abbr -a pm 'sudo micro'
     abbr -a cm 'cmatrix -C yellow'
     abbr -a rb rmbg
+    abbr -a oc 'opencode mini'
 end
 
 # opencode
