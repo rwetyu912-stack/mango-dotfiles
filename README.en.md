@@ -92,6 +92,7 @@ The script will:
 - Screenshots (`Super+S`, etc.) are saved to `~/Pictures/Screenshots/` and auto-copied to the clipboard as `image/png` — just press `Ctrl+V`
 - System theme is synced too: fuzzel (also used by rofimoji), foot, GTK3/4, Mako, and MangoWC borders share the same `orange.png` palette
 - Window borders are off (`border_px=0`) — no ring around programs
+- Switch layouts: `Super+Shift+S` scroller, `Super+Shift+D` stack/monocle, `Super+Alt+T` tile, `Super+Alt+J` cycle. Short layout label (`TILE/SCRL/STCK/GRID/DECK/DWDL`) sits in the center of Waybar, separated by `│`
 - Thunar folders (Papirus-Dark) are orange via `bin/papirus-orange` — no sudo, the theme is copied to `~/.local/share/icons/`
 - Fuzzel hides `qv4l2`, `qvidcap`, `xgps`, `xgpsspeed`, `lstopo`, `Foot`, `Foot Client`, and `Foot Server` via `NoDisplay=true` overrides in `~/.local/share/applications/`
 

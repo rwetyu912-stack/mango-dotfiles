@@ -12,6 +12,12 @@
         "mango/window"
     ],
 
+    "modules-center": [
+        "custom/sep5",
+        "mango/layout",
+        "custom/sep6"
+    ],
+
     "modules-right": [
         "network",
         "custom/notif",
@@ -36,6 +42,17 @@
         "tooltip-format": "{title}",
         "icon": false,
         "max-length": 30
+    },
+
+    "mango/layout": {
+        "format": "{}",
+        "format-T": "TILE",
+        "format-S": "SCRL",
+        "format-M": "STCK",
+        "format-G": "GRID",
+        "format-K": "DECK",
+        "format-DW": "DWDL",
+        "tooltip": true
     },
 
     "custom/user": {
@@ -71,6 +88,16 @@
     },
 
     "custom/sep4": {
+        "format": "│",
+        "tooltip": false
+    },
+
+    "custom/sep5": {
+        "format": "│",
+        "tooltip": false
+    },
+
+    "custom/sep6": {
         "format": "│",
         "tooltip": false
     },

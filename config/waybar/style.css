@@ -93,6 +93,8 @@ window#waybar {
 #custom-sep2,
 #custom-sep3,
 #custom-sep4,
+#custom-sep5,
+#custom-sep6,
 #custom-sep-user {
     padding: 0 5px;
     margin: 0;
@@ -131,4 +133,10 @@ window#waybar {
 #clock {
     color: #cb5902;
     border-bottom-color: #cb5902;
+}
+
+#layout {
+    padding: 0 8px;
+    color: #e8810c;
+    background-color: transparent;
 }
