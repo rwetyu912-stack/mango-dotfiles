@@ -42,11 +42,10 @@ Output yang diharapkan: `JetBrainsMonoNerdFont-Regular.ttf`.
 
 Config Umbriel ada di repo terpisah: [`umbriel-dotfiles`](https://github.com/rwetyu912-stack/umbriel-dotfiles).
 
-Belum ada di repo official Arch — pasang dari AUR:
+Sudah tersedia di repo official `extra` (audit: `umbriel 1.0.0-1`, `xdg-desktop-portal-umbriel 1.0.0-2`, `noctalia 5.7.0-1`):
 
 ```bash
-paru -S umbriel xdg-desktop-portal-umbriel
-paru -S noctalia        # shell opsional (launcher, OSD, panel)
+sudo pacman -S --needed umbriel xdg-desktop-portal-umbriel noctalia
 ```
 
 Waybar 0.16.0+ sudah menyediakan module `umbriel/workspaces` dan `umbriel/window` (tidak perlu patch).
