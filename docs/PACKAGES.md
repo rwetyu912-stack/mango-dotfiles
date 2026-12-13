@@ -1,5 +1,7 @@
 # Package checklist
 
+[English](PACKAGES.en.md) · [Bahasa Indonesia](PACKAGES.md)
+
 Daftar paket yang terpasang di mesin referensi. Pakai ini kalau mau setup dari Arch bersih.
 
 ## Inti desktop
@@ -9,13 +11,13 @@ sudo pacman -S --needed \
   mangowm waybar mako swaybg swaylock \
   foot fuzzel thunar thunar-archive-plugin \
   wf-recorder grim slurp wl-clipboard \
-  playerctl wpctl wireplumber pipewire pipewire-pulse \
+  playerctl wireplumber pipewire pipewire-pulse \
   networkmanager sddm \
   ttf-jetbrains-mono-nerd fish \
-  micro python3 jq
+  micro python jq
 ```
 
-> `grim` dan `slurp` dipakai `bin/shot`. `wl-clipboard` (`wl-paste`/`wl-copy`) dipakai `clip-show` dan emoji picker.
+> `grim` dan `slurp` dipakai `bin/shot`. `wl-clipboard` (`wl-paste`/`wl-copy`) dipakai `clip-show` dan emoji picker. `wpctl` itu command dari `wireplumber`, bukan nama paket. Di Arch, paket Python bernama `python` (menyediakan `python3`).
 
 ## AUR / manual (via paru)
 

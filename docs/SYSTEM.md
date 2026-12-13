@@ -1,5 +1,7 @@
 # System profile
 
+[English](SYSTEM.en.md) · [Bahasa Indonesia](SYSTEM.md)
+
 Hasil audit mesin yang dipakai untuk menyusun repo ini. Dipakai sebagai referensi kalau mau reproduce di PC/laptop lain.
 
 ## Mesin
