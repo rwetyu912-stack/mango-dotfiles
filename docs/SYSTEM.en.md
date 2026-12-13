@@ -86,6 +86,7 @@ All desktop services in this repo are `enabled` — they start on every login, a
 | `shot` | screenshots via `grim` / `slurp` + auto-copy to clipboard |
 | `sddm-sync` | sync wallpaper + accent to the SDDM theme (needs sudo) |
 | `setup-qylock` | install the `material-you-dark` SDDM theme (needs sudo) |
+| `papirus-orange` | copy Papirus to user-local and set folder color to orange (no sudo) |
 
 ## `extras/` (optional, not installed automatically)
 

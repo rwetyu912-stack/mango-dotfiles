@@ -86,6 +86,7 @@ Semua service desktop di repo ini sudah `enabled` — otomatis jalan tiap login,
 | `shot` | screenshot via `grim` / `slurp` + auto-copy ke clipboard |
 | `sddm-sync` | sync wallpaper + aksen ke tema SDDM (butuh sudo) |
 | `setup-qylock` | pasang tema SDDM `material-you-dark` (butuh sudo) |
+| `papirus-orange` | salin tema Papirus ke user-local + warna folder jadi orange (tanpa sudo) |
 
 ## `extras/` (opsional, tidak dipasang otomatis)
 
