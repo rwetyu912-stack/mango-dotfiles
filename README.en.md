@@ -83,7 +83,7 @@ The script will:
 - `config/waybar/config.jsonc` — bar modules and formats
 - `config/waybar/style.css` — colors and separators
 - `wallpaper/orange.png` — swap for another wallpaper, then update `config/systemd/user/swaybg.service`
-- Screenshots (`Super+S`, etc.) are saved to `~/Pictures/Screenshots/`
+- Screenshots (`Super+S`, etc.) are saved to `~/Pictures/Screenshots/` and auto-copied to the clipboard as `image/png` — just press `Ctrl+V`
 
 ## Updating later
 

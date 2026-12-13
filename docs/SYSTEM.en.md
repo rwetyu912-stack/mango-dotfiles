@@ -80,7 +80,7 @@ All desktop services in this repo are `enabled` — they start on every login, a
 | `powermenu` | power menu via `fuzzel --dmenu` |
 | `vol-osd` | volume control + animation-free OSD bar |
 | `rec-toggle` | start/stop screen recording (`wf-recorder`) |
-| `shot` | screenshots via `grim` / `slurp` |
+| `shot` | screenshots via `grim` / `slurp` + auto-copy to clipboard |
 | `sddm-sync` | sync wallpaper + accent to the SDDM theme (needs sudo) |
 | `setup-qylock` | install the `material-you-dark` SDDM theme (needs sudo) |
 

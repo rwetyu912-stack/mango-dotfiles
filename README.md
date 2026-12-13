@@ -83,7 +83,7 @@ Script ini akan:
 - `config/waybar/config.jsonc` — modul & format bar
 - `config/waybar/style.css` — warna & separator
 - `wallpaper/orange.png` — ganti kalau mau wallpaper lain, lalu sesuaikan `config/systemd/user/swaybg.service`
-- Screenshot (`Super+S` dll) tersimpan di `~/Pictures/Screenshots/`
+- Screenshot (`Super+S` dll) tersimpan di `~/Pictures/Screenshots/` dan otomatis masuk clipboard (`image/png`) — tinggal `Ctrl+V`
 
 ## Update nanti
 

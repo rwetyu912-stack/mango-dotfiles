@@ -80,7 +80,7 @@ Semua service desktop di repo ini sudah `enabled` — otomatis jalan tiap login,
 | `powermenu` | menu power via `fuzzel --dmenu` |
 | `vol-osd` | volume + OSD bar tanpa animasi |
 | `rec-toggle` | start/stop rekam layar (`wf-recorder`) |
-| `shot` | screenshot via `grim` / `slurp` |
+| `shot` | screenshot via `grim` / `slurp` + auto-copy ke clipboard |
 | `sddm-sync` | sync wallpaper + aksen ke tema SDDM (butuh sudo) |
 | `setup-qylock` | pasang tema SDDM `material-you-dark` (butuh sudo) |
 
