@@ -91,6 +91,7 @@ Script ini akan:
 - Screenshot (`Super+S` dll) tersimpan di `~/Pictures/Screenshots/` dan otomatis masuk clipboard (`image/png`) — tinggal `Ctrl+V`
 - Tema sistem ikut sinkron: fuzzel (juga dipakai rofimoji), foot, GTK3/4, Mako, dan border MangoWC pakai palet `orange.png` yang sama
 - Folder Thunar (Papirus-Dark) diwarnai orange lewat `bin/papirus-orange` — tanpa sudo, theme disalin ke `~/.local/share/icons/`
+- Fuzzel menyembunyikan entri `qv4l2`, `qvidcap`, `xgps`, `xgpsspeed`, `lstopo` lewat override `NoDisplay=true` di `~/.local/share/applications/`
 
 ## Update nanti
 

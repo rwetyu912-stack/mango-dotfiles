@@ -54,6 +54,14 @@ install_text "config/waybar/style.css"   "$HOME/.config/waybar/style.css"
 # --- Mako ---
 install_text "config/mako/config" "$HOME/.config/mako/config"
 
+# --- Sembunyikan launcher yang nggak dipakai dari Fuzzel ---
+for desktop in lstopo qv4l2 qvidcap xgps xgpsspeed; do
+    install_text "config/applications/$desktop.desktop" \
+                 "$HOME/.local/share/applications/$desktop.desktop"
+done
+command -v update-desktop-database >/dev/null 2>&1 && \
+    update-desktop-database "$HOME/.local/share/applications" 2>/dev/null || true
+
 # --- Theme sistem: fuzzel (juga dipakai rofimoji), foot, GTK ---
 install_text "config/fuzzel/fuzzel.ini" "$HOME/.config/fuzzel/fuzzel.ini"
 install_text "config/foot/foot.ini" "$HOME/.config/foot/foot.ini"
