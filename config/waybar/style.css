@@ -10,7 +10,7 @@
 
 window#waybar {
     background-color: rgba(45, 18, 10, 1);
-    color: #f3e3d7;
+    color: #f8d9b6;
     border: none;
     border-radius: 0;
     box-shadow: none;
@@ -36,7 +36,7 @@ window#waybar {
 
 #workspaces button:hover {
     background-color: #692202;
-    color: #f3e3d7;
+    color: #f8d9b6;
 }
 
 /* Workspace aktif: cukup angka berwarna + garis, tanpa kotak */
@@ -47,18 +47,18 @@ window#waybar {
 }
 
 #workspaces button.urgent {
-    background-color: #ff8c69;
+    background-color: #eea049;
     color: #2d120a;
 }
 
 #workspaces button.empty {
-    color: #9c7a68;
+    color: #b98567;
 }
 
 #window {
     padding: 0 6px;
     margin: 0;
-    color: #f3e3d7;
+    color: #f8d9b6;
     background-color: transparent;
 }
 
@@ -78,7 +78,7 @@ window#waybar {
 }
 
 #network.disconnected {
-    color: #ff8c69;
+    color: #eea049;
 }
 
 #custom-notif {
@@ -98,7 +98,7 @@ window#waybar {
     margin: 0;
     font-size: 7px;
     font-weight: 400;
-    color: #a07d68;
+    color: #b64c03;
     background-color: transparent;
 }
 

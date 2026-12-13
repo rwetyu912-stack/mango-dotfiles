@@ -45,17 +45,18 @@ Semua pengaturan MangoWC ada di satu `config.conf` — tidak ada file generated,
 | Peran | Hex |
 |---|---|
 | Background bar / notif | `#2d120a` |
-| Aksen (orange) | `#e8810c` |
-| Teks utama | `#f3e3d7` |
-| Hover | `#692202` |
-| Muted (CPU/RAM) | `#dcbba9` |
-| Separator | `#a07d68` |
-| Border MangoWC | `0xa07d68ff` |
-| Focus MangoWC | `0xe8810cff` |
+| Teks utama (orange di-lighten) | `#f8d9b6` |
+| Aksen / user / workspace | `#e8810c` |
+| Hover workspace | `#692202` |
+| Workspace kosong | `#b98567` |
+| Urgent / disconnected | `#eea049` |
+| Separator | `#b64c03` |
 | Widget kanan — kernel | `#e8810c` |
 | Widget kanan — CPU | `#e37a0d` |
 | Widget kanan — RAM | `#d8670a` |
 | Widget kanan — clock | `#cb5902` |
+| Border MangoWC | `0xa07d68ff` |
+| Focus MangoWC | `0xe8810cff` |
 
 ## Install
 

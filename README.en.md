@@ -45,17 +45,18 @@ All MangoWC settings live in a single `config.conf` — no generated files, no e
 | Role | Hex |
 |---|---|
 | Bar / notification background | `#2d120a` |
-| Accent (orange) | `#e8810c` |
-| Primary text | `#f3e3d7` |
-| Hover | `#692202` |
-| Muted (CPU/RAM) | `#dcbba9` |
-| Separator | `#a07d68` |
-| MangoWC border | `0xa07d68ff` |
-| MangoWC focus | `0xe8810cff` |
+| Primary text (lightened orange) | `#f8d9b6` |
+| Accent / user / workspaces | `#e8810c` |
+| Workspace hover | `#692202` |
+| Empty workspace | `#b98567` |
+| Urgent / disconnected | `#eea049` |
+| Separator | `#b64c03` |
 | Right widgets — kernel | `#e8810c` |
 | Right widgets — CPU | `#e37a0d` |
 | Right widgets — RAM | `#d8670a` |
 | Right widgets — clock | `#cb5902` |
+| MangoWC border | `0xa07d68ff` |
+| MangoWC focus | `0xe8810cff` |
 
 ## Install
 
