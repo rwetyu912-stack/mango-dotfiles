@@ -38,6 +38,17 @@ fc-match "JetBrainsMono Nerd Font"
 
 Output yang diharapkan: `JetBrainsMonoNerdFont-Regular.ttf`.
 
+## Umbriel v1 (varian rewrite)
+
+Belum ada di repo official Arch — pasang dari AUR:
+
+```bash
+paru -S umbriel xdg-desktop-portal-umbriel
+paru -S noctalia        # shell opsional (launcher, OSD, panel)
+```
+
+Waybar 0.16.0+ sudah menyediakan module `umbriel/workspaces` dan `umbriel/window` (tidak perlu patch).
+
 ## Opsional (sesuai script di `extras/`)
 
 ```bash

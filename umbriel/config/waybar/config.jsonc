@@ -1,0 +1,95 @@
+{
+    // Waybar untuk Umbriel v1 — pakai module bawaan umbriel/workspaces & umbriel/window.
+    // Style memakai config/waybar/style.css yang sama dengan varian MangoWC.
+    "layer": "top",
+    "position": "top",
+    "height": 24,
+    "spacing": 0,
+
+    "modules-left": [
+        "custom/user",
+        "custom/sep-user",
+        "umbriel/workspaces",
+        "custom/sep0",
+        "umbriel/window"
+    ],
+
+    "modules-right": [
+        "network",
+        "custom/notif",
+        "custom/sep1",
+        "custom/kernel",
+        "custom/sep2",
+        "custom/cpu",
+        "custom/sep3",
+        "memory",
+        "custom/sep4",
+        "clock"
+    ],
+
+    "umbriel/workspaces": {
+        "format": "{value}",
+        "display-condition": "show-all",
+        "enable-bar-scroll": true
+    },
+
+    "umbriel/window": {
+        "format": "{app_id}",
+        "tooltip-format": "{title}",
+        "icon": false,
+        "max-length": 30,
+        "show-empty": false
+    },
+
+    "custom/user": {
+        "exec": "whoami",
+        "interval": 3600
+    },
+
+    "custom/kernel": {
+        "exec": "uname -r",
+        "format": " {text}",
+        "tooltip-format": "{text}",
+        "interval": 3600
+    },
+
+    "custom/sep0": { "format": "│", "tooltip": false },
+    "custom/sep1": { "format": "│", "tooltip": false },
+    "custom/sep2": { "format": "│", "tooltip": false },
+    "custom/sep3": { "format": "│", "tooltip": false },
+    "custom/sep4": { "format": "│", "tooltip": false },
+    "custom/sep-user": { "format": "│", "tooltip": false },
+
+    "custom/cpu": {
+        "exec": "/home/topi/.local/bin/waybar-cpu",
+        "format": "󰍛 {text}",
+        "interval": 3
+    },
+
+    "memory": {
+        "format": "󰍛 {used:.1f}G",
+        "tooltip-format": "RAM {used:.1f}G / {total:.1f}G ({percentage}%)",
+        "interval": 2
+    },
+
+    "custom/notif": {
+        "exec": "/home/topi/.local/bin/waybar-notif",
+        "interval": 2,
+        "on-click": "makoctl dismiss --all",
+        "on-click-right": "makoctl restore"
+    },
+
+    "network": {
+        "format-wifi": "",
+        "format-ethernet": "",
+        "format-disconnected": "󰤭",
+        "format-linked": "",
+        "tooltip-format": "{ifname} via {gwaddr}",
+        "on-click-right": "nmcli device wifi"
+    },
+
+    "clock": {
+        "format": "{:%H:%M}",
+        "tooltip-format": "{:%A, %d %B %Y}"
+    }
+}

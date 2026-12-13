@@ -1,8 +1,10 @@
 # mango-dotfiles
 
-Kumpulan config desktop **MangoWC + Waybar + Mako** dengan tema flat warna **orange** (sinkron dari `orange.png`).
+Kumpulan config desktop **MangoWC + Waybar + Mako** dengan tema flat warna **orange** (sinkron dari `orange.png`), plus varian **rewrite untuk Umbriel v1** (compositor dari Noctalia).
 
 Tinggal clone, jalankan `install.sh`, dan desktop langsung jadi. 🧡
+
+Mau pindah ke Umbriel? Lihat [`umbriel/README.md`](umbriel/README.md).
 
 Maintained by [@rwetyu912-stack](https://github.com/rwetyu912-stack).
 
@@ -20,6 +22,7 @@ config/
     ├── swaybg.service   # wallpaper orange.png
     └── mako.service
 bin/                     # waybar-cpu, waybar-notif, shot, rec-toggle, dll
+umbriel/                 # rewrite: config.toml + Waybar module umbriel/*
 extras/                  # fish config + maintenance scripts (opsional)
 docs/                    # SYSTEM.md + PACKAGES.md
 wallpaper/orange.png
@@ -30,6 +33,7 @@ install.sh
 
 - [`docs/SYSTEM.md`](docs/SYSTEM.md) — spesifikasi mesin, versi paket, service, peta config, daftar script
 - [`docs/PACKAGES.md`](docs/PACKAGES.md) — checklist paket untuk setup dari Arch bersih
+- [`umbriel/README.md`](umbriel/README.md) — panduan pakai varian Umbriel v1 + daftar keybind
 
 Semua pengaturan MangoWC ada di satu `config.conf` — tidak ada file generated, tidak ada tool tambahan.
 

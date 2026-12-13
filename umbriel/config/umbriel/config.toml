@@ -1,0 +1,233 @@
+# Umbriel v1 configuration — flat orange, rewrite dari config MangoWC
+# Validasi: umbriel config validate
+# Referensi: https://docs.noctalia.dev/umbriel/
+#
+# Catatan: ganti "DP-1" sesuai nama output kamu (`umbriel outputs`).
+
+[include]
+files = []
+
+[include.optional]
+files = []
+
+[general]
+# Waybar, Mako, dan swaybg dijalankan lewat systemd user (lihat install-umbriel.sh).
+autostart = []
+xwayland = true
+
+# ---------------------------------------------------------------------------
+# Output: 9 workspace tetap, mirip pola 1-9 di MangoWC
+# ---------------------------------------------------------------------------
+[output.DP-1]
+workspaces = 9
+# mode = "1920x1080@60"
+# scale = 1
+
+[workspaces]
+back_and_forth = true
+empty_above = false
+cross_output_switch = "focus"
+
+# ---------------------------------------------------------------------------
+# Tampilan flat: kotak, tanpa bayangan, warna dari orange.png
+# ---------------------------------------------------------------------------
+[colors]
+background = "#2D120AFF"
+text_primary = "#F3E3D7FF"
+text_muted = "#DCBBA9FF"
+accent_primary = "#E8810CFF"
+accent_secondary = "#D36207FF"
+warning = "#E8810CFF"
+error = "#FF8C69FF"
+insert_hint = "#E8810C80"
+backdrop = "#2D120AFF"
+shadow = "#00000000"
+
+[colors.border]
+focused = "#E8810CFF"
+unfocused = "#6B4A3CFF"
+outer = "#2D120AFF"
+
+[colors.overview]
+background_tint = "#2D120A30"
+workspace_background = "#69220244"
+badge = "#E8810CFF"
+
+[appearance]
+border_width = 2
+outer_border_width = 0
+corner_radius = 0
+drag_opacity = 1.0
+opaque_fullscreen = true
+
+[appearance.shadow]
+enabled = false
+
+[appearance.blur]
+enabled = true
+client_requests = true
+optimized = true
+passes = 2
+radius = 3
+noise = 0.0
+brightness = 1.0
+contrast = 1.0
+saturation = 1.0
+
+# ---------------------------------------------------------------------------
+# Input
+# ---------------------------------------------------------------------------
+[input]
+x11_input_allow = false
+tiled_edge_resize = false
+
+[input.keyboard]
+numlock_toggle = true
+
+# ---------------------------------------------------------------------------
+# Layout: dwindle = tiling paling mirip MangoWC.
+# Ganti ke "scrolling" kalau mau layout khas Umbriel/niri.
+# ---------------------------------------------------------------------------
+[layout]
+mode = "dwindle"
+gap = 4
+extent_presets = [0.333, 0.5, 0.667]
+client_maximize = "column"
+
+[layout.scrolling]
+default_extent_fraction = 0.5
+
+# ---------------------------------------------------------------------------
+# Window rules
+# ---------------------------------------------------------------------------
+[[window_rule]]
+blur = true
+
+[[window_rule]]
+match.app_id = "^foot$"
+corner_radius = 0
+
+[[window_rule]]
+match.app_id = "^Minecraft$"
+default_fullscreen = true
+
+[[window_rule]]
+match.app_id = "^dev.noctalia.Noctalia$"
+default_floating = true
+default_floating_size_px = { width = 1020, height = 900 }
+
+# ---------------------------------------------------------------------------
+# Keybinds
+# Mod = Super di session native (Alt kalau Umbriel dijalankan nested).
+# ---------------------------------------------------------------------------
+[keybinds]
+# --- Aplikasi & session ---
+"Mod" = { action = "spawn noctalia msg panel-toggle launcher", repeat = false }
+"Mod+Return" = { action = "spawn foot", repeat = false }
+"Mod+Slash" = { action = "spawn fuzzel", repeat = false }
+"Mod+Q" = { action = "window-close", repeat = false }
+"Mod+Escape" = "session-quit"
+"Mod+Shift+Escape" = { action = "shortcuts-inhibit-toggle", allow_when_inhibited = true, repeat = false }
+
+"Mod+T" = { action = "spawn foot", repeat = false }
+"Mod+B" = { action = "spawn librewolf", repeat = false }
+"Mod+E" = { action = "spawn thunar", repeat = false }
+"Mod+Y" = { action = "spawn thunar /home/topi/wallpaper", repeat = false }
+"Mod+V" = { action = "spawn /home/topi/.local/bin/clip-show", repeat = false }
+"Mod+M" = { action = "spawn playerctl play-pause", repeat = false }
+"Mod+N" = { action = "spawn foot -e micro /home/topi/Documents/notes.md", repeat = false }
+"Mod+Shift+N" = { action = "spawn foot -e micro /home/topi/Documents/notes.md", repeat = false }
+"Mod+X" = { action = "spawn /home/topi/.local/bin/powermenu", repeat = false }
+"Mod+Shift+E" = { action = "spawn /home/topi/.local/bin/powermenu", repeat = false }
+"Mod+Alt+L" = { action = "spawn swaylock -f", repeat = false }
+"Mod+Alt+V" = { action = "spawn /home/topi/.local/bin/rec-toggle", repeat = false }
+"Mod+Shift+Slash" = { action = "spawn foot -e micro /home/topi/.config/umbriel/config.toml", repeat = false }
+"Mod+Ctrl+R" = { action = "config-reload", repeat = false }
+
+# Emoji picker — pindah dari Mod+Alt+E (Mango) ke Mod+Period (Umbriel).
+# Di Umbriel default Mod+Period = window-consume-right; di-shift ke Mod+Shift+Period.
+"Mod+Period" = { action = "spawn rofimoji --selector fuzzel --action copy --clipboarder wl-copy --prompt Emoji", repeat = false }
+"Mod+Shift+Period" = { action = "window-consume-right", repeat = false }
+
+# --- Screenshot (grim + slurp) ---
+"Mod+S" = { action = "spawn /home/topi/.local/bin/shot full", repeat = false }
+"Mod+Shift+S" = { action = "spawn /home/topi/.local/bin/shot full", repeat = false }
+"Mod+Alt+S" = { action = "spawn /home/topi/.local/bin/shot window", repeat = false }
+"Mod+Ctrl+S" = { action = "spawn /home/topi/.local/bin/shot select", repeat = false }
+"Print" = { action = "spawn /home/topi/.local/bin/shot full", repeat = false }
+"Ctrl+Print" = { action = "spawn /home/topi/.local/bin/shot full", repeat = false }
+"Alt+Print" = { action = "spawn /home/topi/.local/bin/shot window", repeat = false }
+
+# --- Audio (OSD lewat script sendiri) ---
+"XF86AudioRaiseVolume" = { action = "spawn /home/topi/.local/bin/vol-osd up", allow_when_locked = true }
+"XF86AudioLowerVolume" = { action = "spawn /home/topi/.local/bin/vol-osd down", allow_when_locked = true }
+"XF86AudioMute" = { action = "spawn /home/topi/.local/bin/vol-osd mute", allow_when_locked = true, repeat = false }
+"XF86AudioMicMute" = { action = "spawn wpctl set-mute @DEFAULT_AUDIO_SOURCE@ toggle", allow_when_locked = true }
+"XF86AudioPlay" = { action = "spawn playerctl play-pause", allow_when_locked = true, repeat = false }
+"XF86AudioPrev" = { action = "spawn playerctl previous", allow_when_locked = true }
+"XF86AudioNext" = { action = "spawn playerctl next", allow_when_locked = true }
+
+# --- Focus ---
+"Mod+Left" = "window-focus-left"
+"Mod+Right" = "window-focus-right"
+"Mod+Up" = "window-focus-up"
+"Mod+Down" = "window-focus-down"
+"Mod+H" = "window-focus-left"
+"Mod+L" = "window-focus-right"
+"Mod+K" = "window-focus-up"
+"Mod+J" = "window-focus-down"
+"Mod+F1" = "window-focus-next"
+"Mod+Tab" = "window-focus-previous"
+
+# --- Pindah & ubah ukuran window ---
+"Mod+Shift+Left" = "column-move-left"
+"Mod+Shift+Right" = "column-move-right"
+"Mod+Shift+Up" = "window-move-up"
+"Mod+Shift+Down" = "window-move-down"
+"Mod+Shift+Tab" = { action = "window-toggle-floating", repeat = false }
+"Mod+F" = { action = "window-toggle-fullscreen", repeat = false }
+"Mod+Ctrl+F" = { action = "window-toggle-maximize", repeat = false }
+"Mod+Alt+F" = { action = "window-toggle-windowed-fullscreen", repeat = false }
+"Mod+R" = "window-cycle-primary-extent"
+"Mod+Minus" = "window-modify-primary-extent -0.02"
+"Mod+Equal" = "window-modify-primary-extent +0.02"
+"Mod+Shift+R" = "window-cycle-primary-extent-back"
+"Mod+P" = { action = "window-toggle-pinned", repeat = false }
+"Mod+W" = { action = "column-toggle-tabbed", repeat = false }
+"Mod+Alt+Right" = "column-focus-tab-next"
+"Mod+Alt+Left" = "column-focus-tab-previous"
+"Mod+O" = { action = "overview-toggle", repeat = false }
+
+"Mod+WheelUp" = { action = "workspace-previous", cooldown_ms = 150 }
+"Mod+WheelDown" = { action = "workspace-next", cooldown_ms = 150 }
+"Mod+Ctrl+WheelUp" = "zoom-in"
+"Mod+Ctrl+WheelDown" = "zoom-out"
+
+# --- Workspace 1-9 ---
+"Mod+1" = "workspace-switch --index 1"
+"Mod+2" = "workspace-switch --index 2"
+"Mod+3" = "workspace-switch --index 3"
+"Mod+4" = "workspace-switch --index 4"
+"Mod+5" = "workspace-switch --index 5"
+"Mod+6" = "workspace-switch --index 6"
+"Mod+7" = "workspace-switch --index 7"
+"Mod+8" = "workspace-switch --index 8"
+"Mod+9" = "workspace-switch --index 9"
+
+"Mod+Shift+1" = "window-move-to-workspace --index 1"
+"Mod+Shift+2" = "window-move-to-workspace --index 2"
+"Mod+Shift+3" = "window-move-to-workspace --index 3"
+"Mod+Shift+4" = "window-move-to-workspace --index 4"
+"Mod+Shift+5" = "window-move-to-workspace --index 5"
+"Mod+Shift+6" = "window-move-to-workspace --index 6"
+"Mod+Shift+7" = "window-move-to-workspace --index 7"
+"Mod+Shift+8" = "window-move-to-workspace --index 8"
+"Mod+Shift+9" = "window-move-to-workspace --index 9"
+
+# --- Scratchpad ---
+"Mod+Shift+Space" = { action = "window-move-to-scratchpad", repeat = false }
+"Mod+Space" = "scratchpad-toggle"
+"Mod+Ctrl+Space" = { action = "window-restore-from-scratchpad", repeat = false }
+
+# --- Mouse ---
+"Mod+MouseMiddle" = "layout-scroll-drag"
