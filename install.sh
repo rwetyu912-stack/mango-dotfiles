@@ -47,13 +47,9 @@ done
 
 log "Backup lama di: $BACKUP_DIR"
 
-# --- Waybar (fallback) ---
+# --- Waybar ---
 install_text "config/waybar/config.jsonc" "$HOME/.config/waybar/config.jsonc"
 install_text "config/waybar/style.css"   "$HOME/.config/waybar/style.css"
-
-# --- Mangobar (bar utama, ringan, IPC-native MangoWC) ---
-install_text "config/mangobar/config.jsonc" "$HOME/.config/mangobar/config.jsonc"
-install_text "config/mangobar/style.css"   "$HOME/.config/mangobar/style.css"
 
 # --- Mako ---
 install_text "config/mako/config" "$HOME/.config/mako/config"
@@ -80,7 +76,7 @@ install_text "config/gtk-4.0/gtk.css" "$HOME/.config/gtk-4.0/gtk.css"
 install_text "config/mango/config.conf" "$HOME/.config/mango/config.conf"
 
 # --- Service systemd user ---
-for svc in waybar mangobar swaybg mako; do
+for svc in waybar swaybg mako; do
     install_text "config/systemd/user/$svc.service" "$HOME/.config/systemd/user/$svc.service"
 done
 
@@ -98,13 +94,11 @@ log "wallpaper $HOME/wallpaper/orange.png"
 # --- Aktifkan service ---
 if systemctl --user is-system-running >/dev/null 2>&1 || [[ -n "${XDG_RUNTIME_DIR:-}" ]]; then
     systemctl --user daemon-reload
-    # mangobar = bar utama; waybar sengaja dimatikan (jangan dobel bar).
-    systemctl --user disable --now waybar.service >/dev/null 2>&1 || true
-    systemctl --user enable --now mangobar.service mako.service swaybg.service
-    log "Service mangobar, mako, swaybg aktif & enabled (waybar dimatikan)"
+    systemctl --user enable --now waybar.service mako.service swaybg.service
+    log "Service waybar, mako, swaybg aktif & enabled"
 else
     warn "User systemd belum jalan. Login ke session Wayland dulu, lalu jalankan:"
-    warn "  systemctl --user daemon-reload && systemctl --user enable --now mangobar.service mako.service swaybg.service"
+    warn "  systemctl --user daemon-reload && systemctl --user enable --now waybar.service mako.service swaybg.service"
 fi
 
 log "Selesai! Sesuaikan config/mango/config.conf kalau hardware/keybind beda."
