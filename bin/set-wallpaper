@@ -105,11 +105,120 @@ PY
 }
 
 replace_colors "$HOME/.config/waybar/style.css"
+
+# Background window Waybar pakai rgba() — ganti RGB bg saja, alpha tetap.
+if [[ -f "$HOME/.config/waybar/style.css" ]]; then
+python3 - "$HOME/.config/waybar/style.css" "$OLD_BG" "$bg" <<'PY'
+import sys
+path, old, new = sys.argv[1:4]
+def rgb(h): return tuple(int(h[i:i+2], 16) for i in (1, 3, 5))
+o = 'rgba(%d, %d, %d,' % rgb(old)
+n = 'rgba(%d, %d, %d,' % rgb(new)
+s = open(path).read().replace(o, n)
+open(path, 'w').write(s)
+PY
+fi
 replace_colors "$HOME/.config/gtk-3.0/gtk.css"
 replace_colors "$HOME/.config/gtk-3.0/orange-colors.css"
 replace_colors "$HOME/.config/gtk-4.0/gtk.css"
-replace_colors "$HOME/.config/foot/orange-colors.ini" nohash
+# Foot: tulis ulang per kunci. alpha=1 (opaque, teks terbaca); slot ANSI
+# gelap (net/mem) diterangkan ke arah teks supaya kontras >= 4.5:1.
+FOOTF="$HOME/.config/foot/orange-colors.ini"
+if [[ -f "$FOOTF" ]]; then
+python3 - "$FOOTF" "$bg" "$text" "$accent" "$net" "$mem" "$empty" <<'PY'
+import sys, re
+path, bg, text, accent, net, mem, empty = sys.argv[1:8]
+def mix(a, b, f):
+    A = [int(a[i:i+2], 16) for i in (1, 3, 5)]
+    B = [int(b[i:i+2], 16) for i in (1, 3, 5)]
+    return ('#%02X%02X%02X' % tuple(round(x + (y - x) * f) for x, y in zip(A, B)))[1:]
+netL = mix(net, text, 0.25); memL = mix(mem, text, 0.38)
+vals = {
+    'alpha': '1', 'foreground': text[1:], 'background': bg[1:],
+    'selection-foreground': bg[1:], 'selection-background': accent[1:],
+    'cursor': f"{accent[1:]} {bg[1:]}",
+    'regular0': bg[1:], 'regular1': text[1:], 'regular2': empty[1:],
+    'regular3': accent[1:], 'regular4': netL, 'regular5': memL,
+    'regular6': text[1:], 'regular7': empty[1:],
+    'bright0': empty[1:], 'bright1': text[1:], 'bright2': empty[1:],
+    'bright3': accent[1:], 'bright4': netL, 'bright5': memL,
+    'bright6': text[1:], 'bright7': text[1:],
+}
+s = open(path).read()
+for k, v in vals.items():
+    s = re.sub(r'^%s=.*$' % re.escape(k), f"{k}={v}", s, flags=re.M)
+open(path, 'w').write(s)
+PY
+fi
 replace_colors "$HOME/.config/mako/config"
+
+# Fish: generate colors.fish dari palet (config.fish me-source-nya).
+FISH_DIR="$HOME/.config/fish"
+if [[ -d "$FISH_DIR" ]]; then
+    python3 - "$FISH_DIR/colors.fish" "$bg" "$text" "$accent" "$net" "$mem" "$empty" <<'PY'
+import sys
+path, bg, text, accent, net, mem, empty = sys.argv[1:8]
+def mix(a, b, f):
+    A = [int(a[i:i+2], 16) for i in (1, 3, 5)]
+    B = [int(b[i:i+2], 16) for i in (1, 3, 5)]
+    return '#%02X%02X%02X' % tuple(round(x + (y - x) * f) for x, y in zip(A, B))
+netL = mix(net, text, 0.25); memL = mix(mem, text, 0.38)
+lines = [
+    f"# Warna fish — digenerate set-wallpaper dari palet wallpaper ({bg})",
+    f"set -g fish_color_normal {text[1:]}",
+    f"set -g fish_color_command {accent[1:]}",
+    f"set -g fish_color_keyword {netL[1:]}",
+    f"set -g fish_color_quote {empty[1:]}",
+    f"set -g fish_color_redirection {accent[1:]}",
+    f"set -g fish_color_end {netL[1:]}",
+    f"set -g fish_color_error {text[1:]}",
+    f"set -g fish_color_param {text[1:]}",
+    f"set -g fish_color_comment {netL[1:]}",
+    f"set -g fish_color_match {text[1:]}",
+    f"set -g fish_color_selection --background={accent[1:]}",
+    f"set -g fish_color_search_match --background={accent[1:]} --foreground={bg[1:]}",
+    "set -g fish_color_history_current --bold",
+    f"set -g fish_color_cwd {accent[1:]}",
+    f"set -g fish_color_cwd_root {text[1:]}",
+    "set -g fish_color_valid_path --underline",
+    f"set -g fish_color_operator {netL[1:]}",
+    f"set -g fish_color_escape {text[1:]}",
+    f"set -g fish_color_option {text[1:]}",
+    f"set -g fish_color_autosuggestion {memL[1:]}",
+    "set -g fish_color_cancel --reverse",
+    f"set -g fish_color_status {text[1:]}",
+]
+open(path, 'w').write("\n".join(lines) + "\n")
+PY
+    # Pastikan config.fish me-source colors.fish (sekali saja).
+    CF="$FISH_DIR/config.fish"
+    if [[ -f "$CF" ]] && ! grep -q 'fish/colors.fish' "$CF"; then
+        printf '\n# Warna prompt/sintaks (digenerate set-wallpaper dari palet wallpaper)\ntest -f ~/.config/fish/colors.fish; and source ~/.config/fish/colors.fish\n' >> "$CF"
+    fi
+fi
+
+# Swaylock: generate config dari palet.
+SWL="$HOME/.config/swaylock/config"
+mkdir -p "$(dirname "$SWL")"
+cat > "$SWL" <<EOF
+# Swaylock — flat, warna dari palet wallpaper ($bg)
+color=${bg:1}
+font=JetBrainsMono Nerd Font
+inside-color=${bg:1}ff
+ring-color=${accent:1}ff
+line-color=00000000
+key-hl-color=${accent:1}ff
+separator-color=00000000
+text-color=${text:1}ff
+bs-hl-color=${accent:1}ff
+caps-lock-key-hl-color=${text:1}ff
+caps-lock-bs-hl-color=${text:1}ff
+layout-bg-color=${bg:1}
+layout-border-color=${sep:1}
+layout-text-color=${text:1}
+indicator-caps-lock=1
+indicator-idle-visible=1
+EOF
 
 # Fuzzel pakai format 8 digit (RRGGBBAA) — replace tanpa alpha.
 replace_colors "$HOME/.config/fuzzel/fuzzel.ini"

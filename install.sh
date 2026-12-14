@@ -76,6 +76,11 @@ install_text "config/gtk-4.0/gtk.css" "$HOME/.config/gtk-4.0/gtk.css"
 # --- MangoWM ---
 install_text "config/mango/config.conf" "$HOME/.config/mango/config.conf"
 
+# --- Fish & Swaylock (warna dari palet wallpaper, lihat docs/THEME.md) ---
+install_text "config/fish/config.fish" "$HOME/.config/fish/config.fish"
+install_text "config/fish/colors.fish" "$HOME/.config/fish/colors.fish"
+install_text "config/swaylock/config" "$HOME/.config/swaylock/config"
+
 # --- Service systemd user ---
 for svc in waybar swaybg mako; do
     install_text "config/systemd/user/$svc.service" "$HOME/.config/systemd/user/$svc.service"
@@ -84,7 +89,7 @@ done
 # --- Scripts ---
 for name in waybar-cpu waybar-notif waybar-window waybar-focus \
             rec-toggle clip-show powermenu shot vol-osd sddm-sync \
-            setup-qylock papirus-orange; do
+            setup-qylock papirus-orange set-wallpaper; do
     install_bin "$name"
 done
 
