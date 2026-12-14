@@ -31,7 +31,9 @@ window#waybar {
     border-radius: 0;
     background-color: transparent;
     color: #e8810c;
-    transition: none;
+    /* Fade halus 120ms — feel-nya QuickShell, tanpa Qt/GPU cost. */
+    transition: color 120ms ease, background-color 120ms ease,
+                border-bottom-color 120ms ease;
 }
 
 #workspaces button:hover {
@@ -132,4 +134,15 @@ window#waybar {
     padding: 0 8px;
     color: #e8810c;
     background-color: transparent;
+}
+
+/* Tooltip rapi ala panel QuickShell — tetap flat & opaque. */
+tooltip {
+    background-color: #2d120a;
+    color: #f8d9b6;
+    border: 1px solid #b64c03;
+    border-radius: 0;
+    padding: 6px 10px;
+    font-family: "JetBrainsMono Nerd Font", sans-serif;
+    font-size: 12px;
 }

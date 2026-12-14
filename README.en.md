@@ -95,7 +95,8 @@ The script will:
 - `custom/host` widget (`user@host ~`, no `>`) shows on the left of Waybar, between workspaces and window, separated by `│`. Dynamic from `whoami` + `uname -n`.
 - Workspaces show all `1 2 3 … 9` in a row (including empty ones, greyed out). Separator on the left of workspaces stays removed.
 - Thunar folders (Papirus-Dark) are orange via `bin/papirus-orange` — no sudo, the theme is copied to `~/.local/share/icons/`
-- Fuzzel hides `qv4l2`, `qvidcap`, `xgps`, `xgpsspeed`, `lstopo`, `Foot`, `Foot Client`, and `Foot Server` via `NoDisplay=true` overrides in `~/.local/share/applications/`
+- Fuzzel hides `qv4l2`, `qvidcap`, `xgps`, `xgpsspeed`, `lstopo`, `Foot`, `Foot Client`, `Foot Server`, `Qt Assistant`, `Qt Widgets Designer`, `Qt Linguist`, and `Qt D-Bus Viewer` via `NoDisplay=true` overrides in `~/.local/share/applications/`
+- Waybar details and polish philosophy: [`docs/WAYBAR.en.md`](docs/WAYBAR.en.md)
 
 ## Updating later
 

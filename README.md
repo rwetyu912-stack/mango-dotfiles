@@ -95,7 +95,8 @@ Script ini akan:
 - Widget `custom/host` (`user@host ~`, tanpa `>`) tampil di Waybar kiri, antara workspace & window, dipisah separator `│`. Dinamis dari `whoami` + `uname -n`.
 - Workspace tampil berderet `1 2 3 … 9` (semua, termasuk yang kosong — abu-abu). Separator di kiri workspace tetap dihapus.
 - Folder Thunar (Papirus-Dark) diwarnai orange lewat `bin/papirus-orange` — tanpa sudo, theme disalin ke `~/.local/share/icons/`
-- Fuzzel menyembunyikan entri `qv4l2`, `qvidcap`, `xgps`, `xgpsspeed`, `lstopo`, `Foot`, `Foot Client`, `Foot Server` lewat override `NoDisplay=true` di `~/.local/share/applications/`
+- Fuzzel menyembunyikan entri `qv4l2`, `qvidcap`, `xgps`, `xgpsspeed`, `lstopo`, `Foot`, `Foot Client`, `Foot Server`, `Qt Assistant`, `Qt Widgets Designer`, `Qt Linguist`, `Qt D-Bus Viewer` lewat override `NoDisplay=true` di `~/.local/share/applications/`
+- Detail Waybar & filosofi polish-nya: [`docs/WAYBAR.md`](docs/WAYBAR.md)
 
 ## Update nanti
 
