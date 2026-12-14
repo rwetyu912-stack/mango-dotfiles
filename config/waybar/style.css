@@ -44,6 +44,7 @@ window#waybar {
     background-color: transparent;
     color: #e8810c;
     border-bottom: 2px solid #e8810c;
+    font-weight: 900;
 }
 
 #workspaces button.urgent {
@@ -81,7 +82,6 @@ window#waybar {
     background-color: transparent;
 }
 
-#custom-sep0,
 #custom-sep1,
 #custom-sep2,
 #custom-sep3,

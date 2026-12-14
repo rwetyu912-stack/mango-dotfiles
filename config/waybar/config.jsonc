@@ -96,7 +96,7 @@
 
     "memory": {
         "format": "󰍛 {used:.1f}G",
-        "tooltip-format": "RAM {used:.1f}G / {total:.1f}G ({percentage}%)",
+        "tooltip-format": "RAM {used:.1f}G / {total:.1f}G ({percentage}%)  swap {swapUsed:.1f}G/{swapTotal:.1f}G",
         "interval": 2
     },
 
@@ -113,11 +113,12 @@
         "format-disconnected": "󰤭",
         "format-linked": "",
         "tooltip-format": "{ifname} via {gwaddr}",
+        "tooltip-format-wifi": "{essid} · {signalStrength}% · {ifname}",
         "on-click-right": "nmcli device wifi"
     },
 
     "clock": {
         "format": "{:%H:%M}",
-        "tooltip-format": "{:%A, %d %B %Y}"
+        "tooltip-format": "{:%A, %d %B %Y · %H:%M}"
     }
 }
