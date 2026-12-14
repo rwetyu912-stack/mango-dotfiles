@@ -1,0 +1,11 @@
+[Unit]
+Description=Mangobar for MangoWC
+PartOf=mango-session.target
+
+[Service]
+Type=simple
+ExecStart=/usr/bin/mangobar
+Restart=on-failure
+
+[Install]
+WantedBy=mango-session.target

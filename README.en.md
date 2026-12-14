@@ -16,9 +16,12 @@ Maintained by [@rwetyu912-stack](https://github.com/rwetyu912-stack).
 
 ```
 config/
-├── waybar/
-│   ├── config.jsonc     # layout: user │ workspaces │ window … network │ notif │ kernel │ cpu │ ram │ clock
-│   └── style.css        # flat, short centered │ separators, opacity 1
+├── mangobar/            # primary bar (lightweight, native MangoWC IPC)
+│   ├── config.jsonc     # layout: workspaces │ host │ window … network │ notif │ kernel │ cpu │ ram │ clock
+│   └── style.css        # flat, short centered │ separators, orange palette
+├── waybar/              # fallback (old config, kept)
+│   ├── config.jsonc
+│   └── style.css
 ├── mako/config          # orange notification theme
 ├── mango/config.conf    # standalone MangoWC config: colors, input, blur, keybinds
 └── systemd/user/
@@ -92,7 +95,8 @@ The script will:
 - Screenshots (`Super+S`, etc.) are saved to `~/Pictures/Screenshots/` and auto-copied to the clipboard as `image/png` — just press `Ctrl+V`
 - System theme is synced too: fuzzel (also used by rofimoji), foot, GTK3/4, Mako, and MangoWC borders share the same `orange.png` palette
 - Window borders are off (`border_px=0`) — no ring around programs
-- `custom/host` widget (`user@host ~`, no `>`) shows on the left of Waybar, between workspaces and window, separated by `│`. Dynamic from `whoami` + `uname -n`.
+- Primary bar is **mangobar** (C, ~1 MiB, direct MangoWC IPC) — Waybar is only a fallback. `mangobar.service` is enabled; `waybar.service` is disabled to avoid a double bar.
+- `custom/host` widget (`user@host ~`, no `>`) shows on the left of mangobar, between workspaces and window, separated by `│`. Dynamic from `whoami` + `uname -n`.
 - Workspaces show all `1 2 3 … 9` in a row (including empty ones, greyed out). Separator on the left of workspaces stays removed.
 - Thunar folders (Papirus-Dark) are orange via `bin/papirus-orange` — no sudo, the theme is copied to `~/.local/share/icons/`
 - Fuzzel hides `qv4l2`, `qvidcap`, `xgps`, `xgpsspeed`, `lstopo`, `Foot`, `Foot Client`, and `Foot Server` via `NoDisplay=true` overrides in `~/.local/share/applications/`
