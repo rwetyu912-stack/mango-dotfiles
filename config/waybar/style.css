@@ -100,7 +100,7 @@ window#waybar {
 /* Garis bawah + ikon/teks: 4 warna dari orange.png */
 #custom-kernel,
 #custom-cpu,
-#memory,
+#custom-mem,
 #clock {
     padding: 0 10px;
     margin: 0;
@@ -118,7 +118,7 @@ window#waybar {
     border-bottom-color: #e37a0d;
 }
 
-#memory {
+#custom-mem {
     color: #d8670a;
     border-bottom-color: #d8670a;
 }

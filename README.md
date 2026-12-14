@@ -56,7 +56,8 @@ Semua pengaturan MangoWC ada di satu `config.conf` — tidak ada file generated,
 | Widget kanan — CPU | `#e37a0d` |
 | Widget kanan — RAM | `#d8670a` |
 | Widget kanan — clock | `#cb5902` |
-| Border MangoWC | `0xa07d68ff` |
+| Border MangoWC (inactive) | `0x692202ff` |
+| Border MangoWC (focus) | `0xe8810cff` |
 | Focus MangoWC | `0xe8810cff` |
 
 ## Install
@@ -91,7 +92,8 @@ Script ini akan:
 - `wallpaper/orange.png` — ganti kalau mau wallpaper lain, lalu sesuaikan `config/systemd/user/swaybg.service`
 - Screenshot (`Super+S` dll) tersimpan di `~/Pictures/Screenshots/` dan otomatis masuk clipboard (`image/png`) — tinggal `Ctrl+V`
 - Tema sistem ikut sinkron: fuzzel (juga dipakai rofimoji), foot, GTK3/4, Mako, dan border MangoWC pakai palet `orange.png` yang sama
-- Border jendela dimatikan (`border_px=0`) — nggak ada ring di sekitar program
+- Border jendela tipis (`border_px=2`) + sudut lengkung (`border_radius=8`) — warna inactive `#692202` (gelap, nggak mencolok), focus `#e8810c`. Tanpa shadow/glow.
+- Widget RAM (`custom/mem`) pakai bar blok ala htop (`▰▰▰▱▱`) dengan warna dinamis hijau <50%, kuning 50–80%, merah >80% — dari `bin/waybar-mem`
 - Widget `custom/host` (`user@host ~`, tanpa `>`) tampil di Waybar kiri, antara workspace & window, dipisah separator `│`. Dinamis dari `whoami` + `uname -n`.
 - Workspace tampil berderet `1 2 3 … 9` (semua, termasuk yang kosong — abu-abu). Separator di kiri workspace tetap dihapus.
 - Folder Thunar (Papirus-Dark) diwarnai orange lewat `bin/papirus-orange` — tanpa sudo, theme disalin ke `~/.local/share/icons/`

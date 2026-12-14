@@ -56,7 +56,8 @@ All MangoWC settings live in a single `config.conf` — no generated files, no e
 | Right widgets — CPU | `#e37a0d` |
 | Right widgets — RAM | `#d8670a` |
 | Right widgets — clock | `#cb5902` |
-| MangoWC border | `0xa07d68ff` |
+| MangoWC border (inactive) | `0x692202ff` |
+| MangoWC border (focus) | `0xe8810cff` |
 | MangoWC focus | `0xe8810cff` |
 
 ## Install
@@ -91,7 +92,8 @@ The script will:
 - `wallpaper/orange.png` — swap for another wallpaper, then update `config/systemd/user/swaybg.service`
 - Screenshots (`Super+S`, etc.) are saved to `~/Pictures/Screenshots/` and auto-copied to the clipboard as `image/png` — just press `Ctrl+V`
 - System theme is synced too: fuzzel (also used by rofimoji), foot, GTK3/4, Mako, and MangoWC borders share the same `orange.png` palette
-- Window borders are off (`border_px=0`) — no ring around programs
+- Thin window borders (`border_px=2`) with rounded corners (`border_radius=8`) — inactive `#692202` (subtle), focus `#e8810c`. No shadow/glow.
+- RAM widget (`custom/mem`) uses an htop-style block meter (`▰▰▰▱▱`) with dynamic colors green <50%, yellow 50–80%, red >80% — from `bin/waybar-mem`
 - `custom/host` widget (`user@host ~`, no `>`) shows on the left of Waybar, between workspaces and window, separated by `│`. Dynamic from `whoami` + `uname -n`.
 - Workspaces show all `1 2 3 … 9` in a row (including empty ones, greyed out). Separator on the left of workspaces stays removed.
 - Thunar folders (Papirus-Dark) are orange via `bin/papirus-orange` — no sudo, the theme is copied to `~/.local/share/icons/`
