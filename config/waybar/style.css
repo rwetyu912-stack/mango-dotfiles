@@ -10,7 +10,7 @@
 
 window#waybar {
     background-color: rgba(45, 18, 10, 1);
-    color: #f8d9b6;
+    color: #E7DAAC;
     border: none;
     border-radius: 0;
     box-shadow: none;
@@ -30,38 +30,38 @@ window#waybar {
     border-bottom: 2px solid transparent;
     border-radius: 0;
     background-color: transparent;
-    color: #e8810c;
+    color: #4F7A85;
     /* Fade halus 120ms — feel-nya QuickShell, tanpa Qt/GPU cost. */
     transition: color 120ms ease, background-color 120ms ease,
                 border-bottom-color 120ms ease;
 }
 
 #workspaces button:hover {
-    background-color: #692202;
-    color: #f8d9b6;
+    background-color: #1D3244;
+    color: #E7DAAC;
 }
 
 /* Workspace aktif: cukup angka berwarna + garis, tanpa kotak */
 #workspaces button.active {
     background-color: transparent;
-    color: #e8810c;
-    border-bottom: 2px solid #e8810c;
+    color: #4F7A85;
+    border-bottom: 2px solid #4F7A85;
     font-weight: 900;
 }
 
 #workspaces button.urgent {
-    background-color: #eea049;
-    color: #2d120a;
+    background-color: #E7DAAC;
+    color: #1D3244;
 }
 
 #workspaces button.empty {
-    color: #b98567;
+    color: #A2AC97;
 }
 
 #window {
     padding: 0 6px;
     margin: 0;
-    color: #f8d9b6;
+    color: #E7DAAC;
     background-color: transparent;
 }
 
@@ -69,18 +69,18 @@ window#waybar {
 #network {
     padding: 0 12px;
     margin: 0;
-    color: #e37a0d;
+    color: #4F7A85;
     background-color: transparent;
 }
 
 #network.disconnected {
-    color: #eea049;
+    color: #E7DAAC;
 }
 
 #custom-notif {
     padding: 0 12px;
     margin: 0;
-    color: #d8670a;
+    color: #A2AC97;
     background-color: transparent;
 }
 
@@ -95,7 +95,7 @@ window#waybar {
     margin: 0;
     font-size: 7px;
     font-weight: 400;
-    color: #b64c03;
+    color: #E7DAAC;
     background-color: transparent;
 }
 
@@ -111,36 +111,36 @@ window#waybar {
 }
 
 #custom-kernel {
-    color: #e8810c;
-    border-bottom-color: #e8810c;
+    color: #4F7A85;
+    border-bottom-color: #4F7A85;
 }
 
 #custom-cpu {
-    color: #e37a0d;
-    border-bottom-color: #e37a0d;
+    color: #4F7A85;
+    border-bottom-color: #4F7A85;
 }
 
 #memory {
-    color: #d8670a;
-    border-bottom-color: #d8670a;
+    color: #A2AC97;
+    border-bottom-color: #A2AC97;
 }
 
 #clock {
-    color: #cb5902;
-    border-bottom-color: #cb5902;
+    color: #E7DAAC;
+    border-bottom-color: #E7DAAC;
 }
 
 #custom-host {
     padding: 0 8px;
-    color: #e8810c;
+    color: #4F7A85;
     background-color: transparent;
 }
 
 /* Tooltip rapi ala panel QuickShell — tetap flat & opaque. */
 tooltip {
-    background-color: #2d120a;
-    color: #f8d9b6;
-    border: 1px solid #b64c03;
+    background-color: #1D3244;
+    color: #E7DAAC;
+    border: 1px solid #E7DAAC;
     border-radius: 0;
     padding: 6px 10px;
     font-family: "JetBrainsMono Nerd Font", sans-serif;
