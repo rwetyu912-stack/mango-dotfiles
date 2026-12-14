@@ -23,8 +23,14 @@ esac
 if [[ -f "$out" ]]; then
     # Auto-copy gambar ke clipboard — tinggal Ctrl+V.
     if command -v wl-copy >/dev/null 2>&1; then
-        wl-copy -t image/png < "$out" 2>/dev/null || true
-        notify-send "Screenshot" "Tersimpan + masuk clipboard: $out" >/dev/null 2>&1
+        # wl-copy bikin buffer di $TMPDIR. /tmp itu tmpfs 4G dan bisa penuh
+        # (misal sisa build ISO) -> clipboard gagal diam-diam.
+        # Pakai /var/tmp (disk) supaya selalu ada ruang.
+        if TMPDIR=/var/tmp wl-copy -t image/png < "$out" 2>/dev/null; then
+            notify-send "Screenshot" "Tersimpan + masuk clipboard: $out" >/dev/null 2>&1
+        else
+            notify-send "Screenshot" "Tersimpan, tapi clipboard GAGAL (cek /tmp?)" >/dev/null 2>&1
+        fi
     else
         notify-send "Screenshot" "$out" >/dev/null 2>&1
     fi

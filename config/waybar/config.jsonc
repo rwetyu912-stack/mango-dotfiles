@@ -28,7 +28,6 @@
 
     "mango/workspaces": {
         "format": "{value}",
-        "hide-empty": true,
         "on-click": "activate",
         "on-click-right": "toggle"
     },

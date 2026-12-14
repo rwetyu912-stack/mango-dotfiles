@@ -93,7 +93,7 @@ The script will:
 - System theme is synced too: fuzzel (also used by rofimoji), foot, GTK3/4, Mako, and MangoWC borders share the same `orange.png` palette
 - Window borders are off (`border_px=0`) — no ring around programs
 - `custom/host` widget (`user@host ~`, no `>`) shows on the left of Waybar, between workspaces and window, separated by `│`. Dynamic from `whoami` + `uname -n`.
-- Workspaces: empty ones are hidden (`hide-empty: true`) unless active — so a new number (e.g. `3`) appears greyed when you switch to it, then disappears again when you leave. Separator on the left of workspaces was removed.
+- Workspaces show all `1 2 3 … 9` in a row (including empty ones, greyed out). Separator on the left of workspaces stays removed.
 - Thunar folders (Papirus-Dark) are orange via `bin/papirus-orange` — no sudo, the theme is copied to `~/.local/share/icons/`
 - Fuzzel hides `qv4l2`, `qvidcap`, `xgps`, `xgpsspeed`, `lstopo`, `Foot`, `Foot Client`, and `Foot Server` via `NoDisplay=true` overrides in `~/.local/share/applications/`
 
