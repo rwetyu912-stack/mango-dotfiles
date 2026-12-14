@@ -20,7 +20,7 @@
         "custom/sep2",
         "custom/cpu",
         "custom/sep3",
-        "custom/mem",
+        "memory",
         "custom/sep4",
         "clock",
         "custom/sep8"
@@ -94,11 +94,9 @@
         "interval": 3
     },
 
-    "custom/mem": {
-        "exec": "/home/topi/.local/bin/waybar-mem",
-        "format": "󰍛 {text}",
-        "markup": true,
-        "tooltip-format": "RAM {text}",
+    "memory": {
+        "format": "󰍛 {used:.1f}G",
+        "tooltip-format": "RAM {used:.1f}G / {total:.1f}G ({percentage}%)",
         "interval": 2
     },
 
