@@ -95,7 +95,7 @@
     },
 
     "memory": {
-        "format": "󰍛 {used:.2f}",
+        "format": "󰍛 {used:.2f}G",
         "tooltip-format": "RAM {used:.2f}G / {total:.1f}G ({percentage}%)  swap {swapUsed:.1f}G/{swapTotal:.1f}G",
         "interval": 2
     },
