@@ -90,7 +90,7 @@ done
 # --- Scripts ---
 for name in waybar-cpu waybar-notif waybar-window waybar-focus \
             rec-toggle clip-show powermenu shot vol-osd sddm-sync \
-            setup-qylock papirus-orange set-wallpaper apply-fastfetch term-area; do
+            setup-qylock papirus-orange set-wallpaper apply-fastfetch; do
     install_bin "$name"
 done
 
