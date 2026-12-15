@@ -80,6 +80,7 @@ install_text "config/mango/config.conf" "$HOME/.config/mango/config.conf"
 install_text "config/fish/config.fish" "$HOME/.config/fish/config.fish"
 install_text "config/fish/colors.fish" "$HOME/.config/fish/colors.fish"
 install_text "config/swaylock/config" "$HOME/.config/swaylock/config"
+install_text "config/fastfetch/config.jsonc" "$HOME/.config/fastfetch/config.jsonc"
 
 # --- Service systemd user ---
 for svc in waybar swaybg mako; do
@@ -89,7 +90,7 @@ done
 # --- Scripts ---
 for name in waybar-cpu waybar-notif waybar-window waybar-focus \
             rec-toggle clip-show powermenu shot vol-osd sddm-sync \
-            setup-qylock papirus-orange set-wallpaper; do
+            setup-qylock papirus-orange set-wallpaper apply-fastfetch; do
     install_bin "$name"
 done
 
