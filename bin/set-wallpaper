@@ -121,7 +121,8 @@ fi
 replace_colors "$HOME/.config/gtk-3.0/gtk.css"
 replace_colors "$HOME/.config/gtk-3.0/orange-colors.css"
 replace_colors "$HOME/.config/gtk-4.0/gtk.css"
-# Foot: tulis ulang per kunci. alpha=1 (opaque, teks terbaca); slot ANSI
+# Foot: tulis ulang per kunci. alpha=0.92 (transparan tipis, efek kaca
+# mewah — blur MangoWC menyaring wallpaper di belakangnya); slot ANSI
 # gelap (net/mem) diterangkan ke arah teks supaya kontras >= 4.5:1.
 FOOTF="$HOME/.config/foot/orange-colors.ini"
 if [[ -f "$FOOTF" ]]; then
@@ -134,7 +135,7 @@ def mix(a, b, f):
     return ('#%02X%02X%02X' % tuple(round(x + (y - x) * f) for x, y in zip(A, B)))[1:]
 netL = mix(net, text, 0.25); memL = mix(mem, text, 0.38)
 vals = {
-    'alpha': '1', 'foreground': text[1:], 'background': bg[1:],
+    'alpha': '0.92', 'foreground': text[1:], 'background': bg[1:],
     'selection-foreground': bg[1:], 'selection-background': accent[1:],
     'cursor': f"{accent[1:]} {bg[1:]}",
     'regular0': bg[1:], 'regular1': text[1:], 'regular2': empty[1:],

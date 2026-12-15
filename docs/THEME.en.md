@@ -27,7 +27,7 @@ No guessing: the color order comes from the image's real histogram.
 | Waybar | `waybar/style.css` | including the bar window `rgba()` background |
 | Fuzzel | `fuzzel.ini` | `RRGGBBAA` format |
 | MangoWC | `mango/config.conf` | `border_color`, `focus_color`, `urgent_color` |
-| Foot | `foot/orange-colors.ini` | `alpha=1` (opaque) + readable ANSI palette |
+| Foot | `foot/orange-colors.ini` | `alpha=0.92` (thin transparency + compositor blur) + readable ANSI palette |
 | Mako | `mako/config` | bg/text/border |
 | GTK3 | `gtk-3.0/orange-colors.css` | per-role `@define-color` |
 | GTK4 | `gtk-4.0/gtk.css` | per-role `@define-color` |

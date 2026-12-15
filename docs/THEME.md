@@ -27,7 +27,7 @@ bukan tebakan.
 | Waybar | `waybar/style.css` | termasuk background `rgba()` jendela bar |
 | Fuzzel | `fuzzel.ini` | format `RRGGBBAA` |
 | MangoWC | `mango/config.conf` | `border_color`, `focus_color`, `urgent_color` |
-| Foot | `foot/orange-colors.ini` | `alpha=1` (opaque) + palet ANSI terbaca |
+| Foot | `foot/orange-colors.ini` | `alpha=0.92` (transparan tipis + blur compositor) + palet ANSI terbaca |
 | Mako | `mako/config` | bg/teks/border |
 | GTK3 | `gtk-3.0/orange-colors.css` | `@define-color` per peran |
 | GTK4 | `gtk-4.0/gtk.css` | `@define-color` per peran |
