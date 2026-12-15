@@ -94,11 +94,13 @@
   "modules": [
     {
       "type": "os",
-      "keyIcon": ""
+      "keyIcon": "",
+      "key": "OS"
     },
     {
       "type": "kernel",
-      "keyIcon": ""
+      "keyIcon": "",
+      "key": "Krn"
     },
     {
       "type": "wm",
@@ -109,14 +111,15 @@
     {
       "type": "terminal",
       "keyIcon": "",
-      "key": "Term"
+      "key": "Trm"
     },
     {
       "type": "cpu",
       "keyIcon": "",
       "temp": false,
       "showPeCoreCount": true,
-      "tempSensor": ""
+      "tempSensor": "",
+      "key": "CPU"
     },
     {
       "type": "gpu",
@@ -129,7 +132,8 @@
         "green": 50,
         "yellow": 80,
         "type": 0
-      }
+      },
+      "key": "GPU"
     },
     {
       "type": "memory",
