@@ -81,6 +81,14 @@ install_text "config/fish/config.fish" "$HOME/.config/fish/config.fish"
 install_text "config/fish/colors.fish" "$HOME/.config/fish/colors.fish"
 install_text "config/swaylock/config" "$HOME/.config/swaylock/config"
 
+# --- LibreWolf: user.js + chrome.css flat hujan (profil pertama di profiles.ini) ---
+LW_PROFILE="$(grep -m1 '^Path=' "$HOME/.config/librewolf/librewolf/profiles.ini" 2>/dev/null | cut -d= -f2)"
+if [[ -n "${LW_PROFILE:-}" && -d "$HOME/.config/librewolf/librewolf/$LW_PROFILE" ]]; then
+    install_text "config/librewolf/user.js" "$HOME/.config/librewolf/librewolf/$LW_PROFILE/user.js"
+    install_text "config/librewolf/chrome/userChrome.css" "$HOME/.config/librewolf/librewolf/$LW_PROFILE/chrome/userChrome.css"
+    log "librewolf preset -> profil $LW_PROFILE (restart browser untuk menerapkan)"
+fi
+
 # --- Service systemd user ---
 for svc in waybar swaybg mako; do
     install_text "config/systemd/user/$svc.service" "$HOME/.config/systemd/user/$svc.service"

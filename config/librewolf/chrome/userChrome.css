@@ -1,0 +1,110 @@
+/* LibreWolf — flat hujan, sinkron wallpaper hujan.png
+   bg #05142A · panel #142F4A · teks #E7DAAC · aksen #648D94 · sudut kotak, tanpa glow */
+
+:root {
+  --lw-bg: #05142a;
+  --lw-bg2: #142f4a;
+  --lw-hover: #1d3244;
+  --lw-fg: #e7daac;
+  --lw-accent: #648d94;
+  --lw-muted: #a2ac97;
+
+  --toolbar-bgcolor: var(--lw-bg) !important;
+  --toolbar-color: var(--lw-fg) !important;
+  --toolbar-field-background-color: var(--lw-bg2) !important;
+  --toolbar-field-color: var(--lw-fg) !important;
+  --toolbar-field-focus-background-color: var(--lw-bg2) !important;
+  --toolbar-field-focus-color: var(--lw-fg) !important;
+  --toolbar-field-border-color: transparent !important;
+
+  --tab-selected-bgcolor: var(--lw-bg2) !important;
+  --tab-hover-background-color: var(--lw-hover) !important;
+  --tab-text-color: var(--lw-muted) !important;
+  --tab-selected-textcolor: var(--lw-fg) !important;
+
+  --urlbar-popup-bgcolor: var(--lw-bg) !important;
+  --urlbar-popup-color: var(--lw-fg) !important;
+
+  --arrowpanel-background: var(--lw-bg) !important;
+  --arrowpanel-color: var(--lw-fg) !important;
+  --panel-background: var(--lw-bg) !important;
+  --panel-color: var(--lw-fg) !important;
+  --button-bgcolor: var(--lw-bg2) !important;
+  --button-hover-bgcolor: var(--lw-hover) !important;
+  --button-active-bgcolor: var(--lw-accent) !important;
+
+  --input-bgcolor: var(--lw-bg2) !important;
+  --input-color: var(--lw-fg) !important;
+  --input-border-color: var(--lw-accent) !important;
+  --focus-outline-color: var(--lw-accent) !important;
+
+  --lwt-toolbar-field-background-color: var(--lw-bg2) !important;
+  --lwt-toolbar-field-color: var(--lw-fg) !important;
+  --lwt-sidebar-background-color: var(--lw-bg) !important;
+  --lwt-sidebar-text-color: var(--lw-fg) !important;
+  --sidebar-background-color: var(--lw-bg) !important;
+  --sidebar-text-color: var(--lw-fg) !important;
+
+  --tab-border-radius: 0px !important;
+  --toolbarbutton-border-radius: 0px !important;
+  --border-radius-medium: 0px !important;
+  --border-radius-small: 0px !important;
+  --border-radius-large: 0px !important;
+}
+
+* {
+  box-shadow: none !important;
+  text-shadow: none !important;
+}
+
+/* Bar atas & navigasi rata navy */
+#TabsToolbar,
+#nav-bar,
+#PersonalToolbar {
+  background-color: var(--lw-bg) !important;
+  border-bottom: 1px solid var(--lw-bg2) !important;
+}
+
+/* Tab kotak; aktif pakai panel bg2 */
+.tab-background {
+  border-radius: 0 !important;
+  border-top: 2px solid transparent !important;
+}
+.tab-selected .tab-background,
+.tabbrowser-tab[selected="true"] .tab-background {
+  background-color: var(--lw-bg2) !important;
+  border-top-color: var(--lw-accent) !important;
+}
+.tabbrowser-tab:hover .tab-background {
+  background-color: var(--lw-hover) !important;
+}
+
+/* URL bar: kotak, aksen saat fokus */
+#urlbar-background {
+  border-radius: 0 !important;
+  border: 1px solid var(--lw-bg2) !important;
+}
+#urlbar[focused="true"] > #urlbar-background {
+  border-color: var(--lw-accent) !important;
+  outline: none !important;
+  box-shadow: none !important;
+}
+
+/* Menu & popup rata navy */
+menupopup,
+.panel-arrowcontent,
+#appMenu-popup {
+  background-color: var(--lw-bg) !important;
+  color: var(--lw-fg) !important;
+}
+menuitem:hover,
+.menuitem-active,
+.panel-subview-item:hover {
+  background-color: var(--lw-hover) !important;
+}
+
+/* Tombol toolbar tanpa radius */
+.toolbarbutton-icon,
+toolbarbutton > .toolbarbutton-icon {
+  border-radius: 0 !important;
+}
