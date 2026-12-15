@@ -79,7 +79,9 @@
     },
 
     "custom/sep6": {
-        "format": "│",
+        "exec": "out=$(mmsg get focusing-client 2>/dev/null); echo \"$out\" | grep -q '\"is_visible\":true' && echo \"$out\" | grep -qE '\"appid\":\"[^\"]' && echo │",
+        "format": "{text}",
+        "interval": 1,
         "tooltip": false
     },
 
