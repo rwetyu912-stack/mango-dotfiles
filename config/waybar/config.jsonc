@@ -5,9 +5,11 @@
     "spacing": 0,
 
     "modules-left": [
+        "custom/host",
+        "custom/sep7",
         "mango/workspaces",
         "custom/sep5",
-        "custom/host",
+        "mango/layout",
         "custom/sep6",
         "mango/window"
     ],
@@ -40,10 +42,14 @@
     },
 
     "custom/host": {
-        "exec": "echo \"$(whoami)@$(uname -n) ~\"",
+        "exec": "whoami",
         "format": "{text}",
         "interval": 3600,
         "tooltip": false
+    },
+
+    "mango/layout": {
+        "format": "{symbol}"
     },
 
     "custom/kernel": {
@@ -86,6 +92,11 @@
     },
 
     "custom/sep8": {
+        "format": "│",
+        "tooltip": false
+    },
+
+    "custom/sep7": {
         "format": "│",
         "tooltip": false
     },
