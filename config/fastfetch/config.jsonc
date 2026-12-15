@@ -103,11 +103,13 @@
     {
       "type": "wm",
       "keyIcon": "",
-      "detectPlugin": true
+      "detectPlugin": true,
+      "key": "WM"
     },
     {
       "type": "terminal",
-      "keyIcon": ""
+      "keyIcon": "",
+      "key": "Term"
     },
     {
       "type": "cpu",
@@ -136,7 +138,8 @@
         "green": 50,
         "yellow": 80,
         "type": 0
-      }
+      },
+      "key": "RAM"
     },
     "break"
   ]
