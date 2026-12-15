@@ -236,7 +236,10 @@ s = re.sub(r'^urgent_color\s*=.*$', f'urgent_color = 0x{urgent[1:]}ff', s, flags
 open(path, 'w').write(s)
 PY
 
-# swaybg: ganti path wallpaper.
+# swaybg: unit selalu nunjuk ke symlink stabil current.png, biar
+# install.sh (yang menyalin unit dari repo) nggak bikin wallpaper
+# balik ke file lama pas reboot/restart. Symlink inilah yang diganti.
+ln -sfn "$WALL" "$HOME/wallpaper/current.png"
 SWAYBG="$HOME/.config/systemd/user/swaybg.service"
 mkdir -p "$(dirname "$SWAYBG")"
 cat > "$SWAYBG" <<EOF
@@ -246,7 +249,7 @@ PartOf=mango-session.target
 
 [Service]
 Type=simple
-ExecStart=/usr/bin/swaybg -i $WALL -m fill
+ExecStart=/usr/bin/swaybg -i $HOME/wallpaper/current.png -m fill
 Restart=on-failure
 
 [Install]

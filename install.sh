@@ -99,6 +99,16 @@ mkdir -p "$HOME/wallpaper"
 cp "$REPO_DIR"/wallpaper/* "$HOME/wallpaper/"
 log "wallpaper -> $HOME/wallpaper/ ($(ls "$REPO_DIR"/wallpaper | wc -l) file)"
 
+# Symlink stabil buat swaybg.service (unit selalu nunjuk ke current.png,
+# set-wallpaper tinggal ganti symlink ini). Tanpa ini service gagal start
+# di instalasi fresh sampai set-wallpaper jalan sekali.
+if [[ -f "$HOME/wallpaper/hujan.png" ]]; then
+    ln -sfn hujan.png "$HOME/wallpaper/current.png"
+elif [[ -f "$HOME/wallpaper/orange.png" ]]; then
+    ln -sfn orange.png "$HOME/wallpaper/current.png"
+fi
+log "wallpaper aktif: $HOME/wallpaper/current.png -> $(readlink "$HOME/wallpaper/current.png" 2>/dev/null || echo '?')"
+
 # --- Aktifkan service ---
 if systemctl --user is-system-running >/dev/null 2>&1 || [[ -n "${XDG_RUNTIME_DIR:-}" ]]; then
     systemctl --user daemon-reload
