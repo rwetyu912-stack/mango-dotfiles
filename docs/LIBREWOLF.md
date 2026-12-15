@@ -22,8 +22,9 @@ Override di atas default LibreWolf, bukan menggantinya:
 
 UI browser disamain palet `docs/THEME.md` (`hujan.png`):
 bg `#05142A`, panel `#142F4A`, teks `#E7DAAC`, aksen `#648D94`, hover
-`#1D3244`, muted `#A2AC97`. Semua sudut kotak (`border-radius: 0`),
-tanpa shadow/glow. Tab aktif pakai garis aksen 2px di atas.
+`#1D3244`, muted `#A2AC97`. Fluid: rounded tipis 4px + fade 120ms
+(pengecualian dari kotak desktop), tanpa shadow/glow. Tab aktif biru
+hujan `#1D3244` dengan garis aksen 2px di atas (bukan abu default).
 
 ## Menerapkan
 

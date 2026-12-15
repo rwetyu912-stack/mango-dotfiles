@@ -1,5 +1,6 @@
-/* LibreWolf — flat hujan, sinkron wallpaper hujan.png
-   bg #05142A · panel #142F4A · teks #E7DAAC · aksen #648D94 · sudut kotak, tanpa glow */
+/* LibreWolf — fluid hujan, sinkron wallpaper hujan.png
+   bg #05142A · panel #142F4A · teks #E7DAAC · aksen #648D94
+   rounded tipis 4px + transisi 120ms (pengecualian fluid dari kotak desktop), tanpa glow */
 
 :root {
   --lw-bg: #05142a;
@@ -17,8 +18,9 @@
   --toolbar-field-focus-color: var(--lw-fg) !important;
   --toolbar-field-border-color: transparent !important;
 
-  --tab-selected-bgcolor: var(--lw-bg2) !important;
-  --tab-hover-background-color: var(--lw-hover) !important;
+  --tab-selected-bgcolor: var(--lw-hover) !important;
+  --tab-hover-background-color: #2a5367 !important;
+  --tabbar-bgcolor: var(--lw-bg) !important;
   --tab-text-color: var(--lw-muted) !important;
   --tab-selected-textcolor: var(--lw-fg) !important;
 
@@ -45,11 +47,11 @@
   --sidebar-background-color: var(--lw-bg) !important;
   --sidebar-text-color: var(--lw-fg) !important;
 
-  --tab-border-radius: 0px !important;
-  --toolbarbutton-border-radius: 0px !important;
-  --border-radius-medium: 0px !important;
-  --border-radius-small: 0px !important;
-  --border-radius-large: 0px !important;
+  --tab-border-radius: 4px !important;
+  --toolbarbutton-border-radius: 4px !important;
+  --border-radius-medium: 4px !important;
+  --border-radius-small: 3px !important;
+  --border-radius-large: 6px !important;
 }
 
 * {
@@ -65,24 +67,33 @@
   border-bottom: 1px solid var(--lw-bg2) !important;
 }
 
-/* Tab kotak; aktif pakai panel bg2 */
+/* Tab fluid: rounded tipis, aktif biru hujan #1D3244 (bukan abu), fade 120ms */
 .tab-background {
-  border-radius: 0 !important;
+  border-radius: 4px !important;
   border-top: 2px solid transparent !important;
+  transition: background-color 120ms ease, border-color 120ms ease !important;
 }
 .tab-selected .tab-background,
 .tabbrowser-tab[selected="true"] .tab-background {
-  background-color: var(--lw-bg2) !important;
+  background-color: var(--lw-hover) !important;
   border-top-color: var(--lw-accent) !important;
 }
 .tabbrowser-tab:hover .tab-background {
-  background-color: var(--lw-hover) !important;
+  background-color: #2a5367 !important;
+}
+.tabbrowser-tab .tab-label {
+  color: var(--lw-muted) !important;
+  transition: color 120ms ease !important;
+}
+.tabbrowser-tab[selected="true"] .tab-label {
+  color: var(--lw-fg) !important;
 }
 
-/* URL bar: kotak, aksen saat fokus */
+/* URL bar: rounded tipis, aksen saat fokus, fade halus */
 #urlbar-background {
-  border-radius: 0 !important;
+  border-radius: 4px !important;
   border: 1px solid var(--lw-bg2) !important;
+  transition: border-color 120ms ease !important;
 }
 #urlbar[focused="true"] > #urlbar-background {
   border-color: var(--lw-accent) !important;
@@ -96,6 +107,7 @@ menupopup,
 #appMenu-popup {
   background-color: var(--lw-bg) !important;
   color: var(--lw-fg) !important;
+  border-radius: 4px !important;
 }
 menuitem:hover,
 .menuitem-active,
@@ -103,8 +115,24 @@ menuitem:hover,
   background-color: var(--lw-hover) !important;
 }
 
-/* Tombol toolbar tanpa radius */
+/* Tombol toolbar: rounded tipis + fade */
 .toolbarbutton-icon,
 toolbarbutton > .toolbarbutton-icon {
-  border-radius: 0 !important;
+  border-radius: 4px !important;
+}
+toolbarbutton {
+  transition: background-color 120ms ease !important;
+}
+
+/* Strip tab & sidebar rata navy hujan (buang abu default) */
+#tabbrowser-tabs {
+  background-color: var(--lw-bg) !important;
+}
+#sidebar-box,
+#sidebar-header {
+  background-color: var(--lw-bg) !important;
+  border: none !important;
+}
+#sidebar {
+  background-color: var(--lw-bg) !important;
 }

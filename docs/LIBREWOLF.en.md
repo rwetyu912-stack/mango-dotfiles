@@ -22,8 +22,9 @@ Overrides on top of LibreWolf defaults, not replacing them:
 
 Browser UI matched to the `docs/THEME.md` palette (`hujan.png`):
 bg `#05142A`, panel `#142F4A`, text `#E7DAAC`, accent `#648D94`, hover
-`#1D3244`, muted `#A2AC97`. All corners square (`border-radius: 0`), no
-shadow/glow. The active tab gets a 2px accent top line.
+`#1D3244`, muted `#A2AC97`. Fluid: thin 4px rounding + 120ms fades
+(exception to the square desktop rule), no shadow/glow. The active tab
+uses hujan blue `#1D3244` with a 2px accent top line (not default grey).
 
 ## Applying
 
