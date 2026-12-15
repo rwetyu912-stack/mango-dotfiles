@@ -8,9 +8,8 @@ Two files in the active LibreWolf profile
 Overrides on top of LibreWolf defaults, not replacing them:
 
 - **Custom CSS on**: `toolkit.legacyUserProfileCustomizations.stylesheets`
-  + compact UI (fits the suckless 24px bar style)
-- **Forced dark theme**: `browser.theme.color_scheme=2` + built-in compact
-  dark theme — never follow system detection that can flip to light
+  + compact UI (fits the suckless 24px bar style). Theme left at default
+  (system/GUI) — dark UI comes from `chrome.css`, not forced prefs
 - **Performance**: 256MB RAM / 512MB disk cache, 64MB media buffer, less
   frequent session writes, forced layer acceleration. `gfx.webrender.all`
   is deliberately **not** forced — safe for the AMD Oland (GCN1) + Wayland.

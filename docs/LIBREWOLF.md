@@ -8,9 +8,8 @@ Dua file di profil LibreWolf aktif
 Override di atas default LibreWolf, bukan menggantinya:
 
 - **CSS kustom aktif**: `toolkit.legacyUserProfileCustomizations.stylesheets`
-  + UI compact (muat gaya suckless 24px bar)
-- **Tema dipaksa dark**: `browser.theme.color_scheme=2` + tema bawaan
-  compact dark — jangan ikut deteksi sistem yang bisa ke-flip light
+  + UI compact (muat gaya suckless 24px bar). Tema dibiarin default
+  (ngikut sistem/GUI) — dark UI datang dari `chrome.css`, bukan pref paksa
 - **Performa**: cache RAM 256MB / disk 512MB, buffer media 64MB, sesi
   disimpan lebih jarang, akselerasi lapisan dipaksa. `gfx.webrender.all`
   sengaja **tidak** dipaksa — aman buat AMD Oland (GCN1) + Wayland.
