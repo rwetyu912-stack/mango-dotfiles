@@ -90,7 +90,6 @@ window#waybar {
 #custom-sep4,
 #custom-sep5,
 #custom-sep6,
-#custom-sep7,
 #custom-sep8 {
     padding: 0 5px;
     margin: 0;
@@ -134,16 +133,6 @@ window#waybar {
 #custom-host {
     padding: 0 8px;
     color: #4F7A85;
-    background-color: transparent;
-}
-
-/* Indikator layout aktif (mango/layout): simbol + garis bawah aksen */
-#layout {
-    padding: 0 8px;
-    margin: 0;
-    color: #648D94;
-    font-weight: 700;
-    border-bottom: 2px solid #648D94;
     background-color: transparent;
 }
 
