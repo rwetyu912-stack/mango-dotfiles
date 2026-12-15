@@ -92,7 +92,6 @@ Script ini akan:
 - Screenshot (`Super+S` dll) tersimpan di `~/Pictures/Screenshots/` dan otomatis masuk clipboard (`image/png`) — tinggal `Ctrl+V`
 - Tema sistem ikut sinkron: fuzzel (juga dipakai rofimoji), foot, GTK3/4, Mako, dan border MangoWC pakai palet `orange.png` yang sama
 - Ganti wallpaper + sync tema sekaligus: `set-wallpaper ~/wallpaper/nama.png` (Waybar, fuzzel, MangoWC, foot, mako, GTK, fish, swaylock, folder Papirus) — detail di [`docs/THEME.md`](docs/THEME.md)
-- LibreWolf preset: `user.js` (performa + privasi seimbang) + `chrome.css` flat hujan — detail di [`docs/LIBREWOLF.md`](docs/LIBREWOLF.md)
 - Border jendela dimatikan (`border_px=0`) — nggak ada ring di sekitar program
 - Widget `custom/host` (`user@host ~`, tanpa `>`) tampil di Waybar kiri, antara workspace & window, dipisah separator `│`. Dinamis dari `whoami` + `uname -n`.
 - Workspace tampil berderet `1 2 3 … 9` (semua, termasuk yang kosong — abu-abu). Separator di kiri workspace tetap dihapus.

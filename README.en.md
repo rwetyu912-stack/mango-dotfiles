@@ -92,7 +92,6 @@ The script will:
 - Screenshots (`Super+S`, etc.) are saved to `~/Pictures/Screenshots/` and auto-copied to the clipboard as `image/png` — just press `Ctrl+V`
 - System theme is synced too: fuzzel (also used by rofimoji), foot, GTK3/4, Mako, and MangoWC borders share the same `orange.png` palette
 - Change wallpaper + sync theme at once: `set-wallpaper ~/wallpaper/name.png` (Waybar, fuzzel, MangoWC, foot, mako, GTK, fish, swaylock, Papirus folders) — details in [`docs/THEME.en.md`](docs/THEME.en.md)
-- LibreWolf preset: `user.js` (performance + balanced privacy) + flat hujan `chrome.css` — details in [`docs/LIBREWOLF.en.md`](docs/LIBREWOLF.en.md)
 - Window borders are off (`border_px=0`) — no ring around programs
 - `custom/host` widget (`user@host ~`, no `>`) shows on the left of Waybar, between workspaces and window, separated by `│`. Dynamic from `whoami` + `uname -n`.
 - Workspaces show all `1 2 3 … 9` in a row (including empty ones, greyed out). Separator on the left of workspaces stays removed.
