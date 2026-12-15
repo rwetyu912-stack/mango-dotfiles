@@ -4,6 +4,8 @@
 // ===== Tampilan & custom CSS =====
 user_pref("toolkit.legacyUserProfileCustomizations.stylesheets", true); // aktifkan userChrome.css
 user_pref("browser.uidensity", 1); // compact — muat gaya suckless
+user_pref("browser.theme.color_scheme", 2); // paksa website appearance = Dark (jangan ikut sistem)
+user_pref("extensions.activeThemeID", "firefox-compact-dark@mozilla.org"); // tema Dark bawaan
 user_pref("browser.aboutwelcome.enabled", false); // tanpa tur sambutan
 
 // ===== Performa =====
