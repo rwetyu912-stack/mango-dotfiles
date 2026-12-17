@@ -1,0 +1,22 @@
+# Starship simpel — warna palet dotfiles mango (orange)
+format = '$directory$git_branch$git_status$character'
+right_format = ''
+add_newline = true
+
+[directory]
+style = 'bold #648D94'
+truncation_length = 3
+truncate_to_repo = false
+format = '$path'
+
+[git_branch]
+symbol = ' '
+style = 'bold #E7DAAC'
+truncation_length = 20
+
+[git_status]
+style = 'bold #e8810c'
+
+[character]
+success_symbol = '[❯](bold #e8810c)'
+error_symbol = '[❯](bold red)'

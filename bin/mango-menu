@@ -1,0 +1,33 @@
+#!/usr/bin/env bash
+# Menu cepat MangoWC — pakai fuzzel (sudah terpasang)
+set -euo pipefail
+
+items=(
+  "🖼️  Wallpaper (hujan.png)"      "ln -sfn hujan.png ~/wallpaper/current.png && systemctl --user restart swaybg"
+  "🖼️  Wallpaper (orange.png)"     "ln -sfn orange.png ~/wallpaper/current.png && systemctl --user restart swaybg"
+  "🔀  Wallpaper acak"             "~/.local/bin/rotate-wallpaper"
+  "⚙️  Edit MangoWC config"         "foot -e micro ~/.config/mango/config.conf"
+  "⚙️  Edit Waybar config"          "foot -e micro ~/.config/waybar/config.jsonc"
+  "⚙️  Edit Waybar style"           "foot -e micro ~/.config/waybar/style.css"
+  "🔄  Reload Waybar"               "systemctl --user restart waybar"
+  "🔔  Reload Mako"                 "systemctl --user restart mako"
+  "📸  Snapshot Timeshift (manual)" "foot -e sudo timeshift --create --comments 'manual'"
+  "📋  List snapshot"               "foot -e sudo timeshift --list"
+  "🧹  Bersihkan journal + cache"   "foot -e sudo systemctl start arch-maintenance"
+  "🔍  Cek update"                  "foot -e ~/.local/bin/check-updates-notify; sleep 2"
+  "📦  Update sistem (paru)"        "foot -e paru -Syu"
+  "🔧  Edit fish config"            "foot -e micro ~/.config/fish/config.fish"
+  "📝  Edit Starship"               "foot -e micro ~/.config/starship.toml"
+  "🛑  Power menu"                  "~/.local/bin/powermenu"
+)
+
+choice=$(printf '%s\n' "${items[@]}" | cut -d$'\t' -f1 | fuzzel --dmenu --prompt "mango> " --width 40 --lines 16 2>/dev/null) || exit 0
+
+for i in "${!items[@]}"; do
+  label="${items[i]%%$'\t'*}"
+  cmd="${items[i]#*$'\t'}"
+  if [[ "$label" == "$choice" ]]; then
+    eval "$cmd"
+    exit 0
+  fi
+done
