@@ -1,0 +1,11 @@
+#!/usr/bin/env bash
+# Auto update system (paru -Syu --noconfirm) + notif hasil
+set -euo pipefail
+export PATH="$HOME/.local/bin:/usr/bin:$PATH"
+tmp=$(mktemp)
+if paru -Syu --noconfirm >"$tmp" 2>&1; then
+    notify-send -u normal -i archlinux "Update selesai" "Sistem diperbarui tanpa error"
+else
+    notify-send -u critical -i archlinux "Update GAGAL" "$(tail -5 "$tmp")"
+fi
+rm -f "$tmp"
