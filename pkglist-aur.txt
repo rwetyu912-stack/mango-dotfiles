@@ -1,0 +1,4 @@
+blesh 0.3.4-5
+localsend-bin 1.19.1-1
+papirus-folders 1.14.0-1
+paru-bin 2.2.1-1
