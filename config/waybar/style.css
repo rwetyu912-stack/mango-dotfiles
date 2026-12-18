@@ -9,7 +9,7 @@
 }
 
 window#waybar {
-    background-color: rgba(5, 20, 42, 1);
+    background-color: rgba(5, 20, 42, 0.9);
     color: #E7DAAC;
     border: none;
     border-radius: 0;
