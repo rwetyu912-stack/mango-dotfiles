@@ -37,11 +37,12 @@ systemctl --user daemon-reload
 systemctl --user enable --now waybar.service mako.service swaybg.service
 systemctl --user status waybar.service mako.service swaybg.service
 ```
-Kalau `systemctl --user` error "System has not been booted with systemd", kamu pakai **runit**.
+Kalau `systemctl --user` error "System has not been booted with systemd", kamu pakai **runit** (default Void).
 Jalankan manual di session Mango:
 ```bash
-~/.local/bin/...   # atau tambahkan ke ~/.config/mango/autostart / exec-once
+~/.local/bin/start-mango-services
 ```
+Tambahkan perintah itu ke autostart session Mango / `~/.config/mango/autostart`.
 
 `swaybg.service` memakai `%h/wallpaper/current.png`. Pastikan symlink ada:
 ```bash

@@ -141,17 +141,27 @@ fi
 log "wallpaper aktif: $HOME/wallpaper/current.png -> $(readlink "$HOME/wallpaper/current.png" 2>/dev/null || echo '?')"
 
 # --- Aktifkan service user ---
-if [[ -n "${XDG_RUNTIME_DIR:-}" ]] && systemctl --user is-system-running >/dev/null 2>&1; then
+if command -v systemctl >/dev/null 2>&1 \
+   && [[ -n "${XDG_RUNTIME_DIR:-}" ]] \
+   && systemctl --user is-system-running >/dev/null 2>&1; then
+    # Void Linux glibc dengan systemd
     systemctl --user daemon-reload
     systemctl --user enable --now waybar.service mako.service swaybg.service
     systemctl --user enable --now cliphist.service
-    systemctl --user enable --now arch-update-check.timer auto-update.timer wallpaper-rotate.timer
-    log "Service waybar, mako, swaybg, cliphist + timer aktif & enabled"
+    systemctl --user enable --now void-update-check.timer void-auto-update.timer wallpaper-rotate.timer
+    log "Service waybar, mako, swaybg, cliphist + timer Void aktif & enabled"
+elif [[ -d /etc/runit/sv ]]; then
+    # Void Linux default: runit (tidak ada systemctl --user)
+    warn "Void memakai runit (user systemd tidak aktif)."
+    warn "Jalankan desktop dari session Mango/Wayland, lalu di autostart Mango tambahkan:"
+    warn "  ~/.local/bin/start-mango-services   (di-install otomatis bareng repo ini)"
+    warn "Atau jalankan manual sekali:"
+    warn "  waybar & mako & swaybg -i ~/wallpaper/current.png -m fill &"
 else
-    warn "User systemd belum jalan. Login ke session Wayland/Mango dulu, lalu jalankan:"
+    warn "User systemd belum jalan. Login ke session Wayland/Mango (bukan XFCE/X11) dulu, lalu:"
     warn "  systemctl --user daemon-reload"
     warn "  systemctl --user enable --now waybar.service mako.service swaybg.service cliphist.service"
-    warn "  systemctl --user enable --now arch-update-check.timer auto-update.timer wallpaper-rotate.timer"
+    warn "  systemctl --user enable --now void-update-check.timer void-auto-update.timer wallpaper-rotate.timer"
 fi
 
 log "Selesai! Pastikan login lewat session Mango (Wayland), bukan XFCE/X11."

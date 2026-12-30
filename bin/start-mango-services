@@ -1,0 +1,27 @@
+#!/usr/bin/env bash
+# Jalankan Waybar + Mako + swaybg + cliphist di Void Linux (runit, tanpa systemctl --user)
+# Dipanggil dari autostart session Mango / ~/.config/mango/autostart
+set -uo pipefail
+
+PIDS="$HOME/.cache/mango-services.pids"
+mkdir -p "$(dirname "$PIDS")"
+
+start() {
+    local name="$1"; shift
+    if pgrep -x "$name" >/dev/null 2>&1; then
+        return 0
+    fi
+    "$@" >/dev/null 2>&1 &
+    echo "$!" >> "$PIDS"
+}
+
+# Pastikan wallpaper symlink ada
+[[ -f "$HOME/wallpaper/current.png" ]] || \
+    ln -sfn hujan.png "$HOME/wallpaper/current.png"
+
+start swaybg swaybg -i "$HOME/wallpaper/current.png" -m fill
+start mako   mako
+start waybar waybar
+if command -v wl-paste >/dev/null 2>&1 && command -v cliphist >/dev/null 2>&1; then
+    start cliphist sh -c 'wl-paste --type text --watch cliphist store'
+fi
