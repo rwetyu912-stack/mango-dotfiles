@@ -1,8 +1,10 @@
-# System profile
+# System profile (arsip mesin referensi lama — Arch)
 
 [English](SYSTEM.en.md) · [Bahasa Indonesia](SYSTEM.md)
 
-Hasil audit mesin yang dipakai untuk menyusun repo ini. Dipakai sebagai referensi kalau mau reproduce di PC/laptop lain.
+> **Catatan:** dokumen ini adalah hasil audit mesin **Arch Linux** yang dulu dipakai saat repo ini dibuat.
+> Target repo sekarang adalah **Void Linux glibc** — untuk setup saat ini pakai [`PACKAGES.md`](PACKAGES.md)
+> dan [`TROUBLESHOOTING.md`](TROUBLESHOOTING.md). Angka versi & asal paket di bawah sudah tidak berlaku di Void.
 
 ## Mesin
 

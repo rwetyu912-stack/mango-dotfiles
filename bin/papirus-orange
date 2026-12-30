@@ -4,7 +4,7 @@
 set -euo pipefail
 
 command -v papirus-folders >/dev/null 2>&1 || {
-    echo "papirus-folders belum terpasang (paru -S papirus-folders)" >&2
+    echo "papirus-folders belum terpasang (sudo xbps-install -S papirus-folders)" >&2
     exit 1
 }
 

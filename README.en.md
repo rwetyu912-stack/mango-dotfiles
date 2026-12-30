@@ -2,7 +2,7 @@
 
 [English](README.en.md) · [Bahasa Indonesia](README.md)
 
-[![Arch Linux](https://img.shields.io/badge/Arch%20Linux-rolling-1794d5?logo=archlinux&logoColor=white)](https://archlinux.org/) [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+[![Void Linux](https://img.shields.io/badge/Void%20Linux-glibc-4786b3?logo=voidlinux&logoColor=white)](https://voidlinux.org/) [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 
 A collection of **MangoWC + Waybar + Mako** desktop configs with a flat **orange** theme (synced from `orange.png`), plus a **rewrite variant for Umbriel v1** (Noctalia's compositor).
 
@@ -35,7 +35,8 @@ install.sh
 ## Documentation
 
 - [`docs/SYSTEM.en.md`](docs/SYSTEM.en.md) — machine specs, package versions, services, config map, script list
-- [`docs/PACKAGES.en.md`](docs/PACKAGES.en.md) — package checklist for a fresh Arch install
+- [`docs/PACKAGES.en.md`](docs/PACKAGES.en.md) — package checklist for a fresh Void Linux glibc install
+- [`docs/TROUBLESHOOTING.en.md`](docs/TROUBLESHOOTING.en.md) — Mango won't render, Wayland session, missing deps
 - [`umbriel-dotfiles`](https://github.com/rwetyu912-stack/umbriel-dotfiles) — Umbriel v1 rewrite (separate repo)
 - [`opencode-memory`](https://github.com/rwetyu912-stack/opencode-memory) — OpenCode memory + chat archive (`restore.sh`)
 
@@ -70,15 +71,18 @@ cd mango-dotfiles
 The script will:
 
 - back up old configs to `~/.config-backup-<timestamp>/`
-- copy configs and scripts, replacing `/home/topi` with `$HOME` automatically
-- copy the wallpaper to `~/wallpaper/orange.png`
-- `daemon-reload` + `enable --now` the `waybar`, `mako`, and `swaybg` services
+- refuses to run on non-Void distros (distro guard)
+- copy all configs, scripts and user systemd units, replacing hardcoded paths with `$HOME` automatically
+- copy wallpapers to `~/wallpaper/` + create `current.png` symlink
+- `daemon-reload` + `enable --now` the `waybar`, `mako`, `swaybg`, `cliphist` services and timers
 
-**Note:** run it from inside a Wayland/MangoWC session so `systemctl --user` is available.
+**Note:** run it from inside a Wayland/Mango session so `systemctl --user` is available.
+On Void Linux the compositor package is **`mangowc`** (not `mangowm`): `sudo xbps-install -S mangowc`.
 
 ## Dependencies
 
-- `waybar`, `mako`, `swaybg`, `mangowc`
+- `mangowc`, `waybar`, `mako`, `swaybg`, `xorg-server-xwayland`
+- `xbps-install -Svu` → see [`docs/PACKAGES.en.md`](docs/PACKAGES.en.md)
 - Font: **JetBrainsMono Nerd Font**
 - Screenshots: `grim` + `slurp`
 - Helper scripts: `wf-recorder`, `wl-copy`, `librewolf`, `thunar`, `foot`, `makoctl`, `python3`

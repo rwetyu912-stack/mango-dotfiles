@@ -4,7 +4,7 @@ PartOf=mango-session.target
 
 [Service]
 Type=simple
-ExecStart=/usr/bin/swaybg -i /home/topi/wallpaper/current.png -m fill
+ExecStart=/usr/bin/swaybg -i %h/wallpaper/current.png -m fill
 Restart=on-failure
 
 [Install]

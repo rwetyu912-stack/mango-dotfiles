@@ -5,8 +5,8 @@ set -euo pipefail
 SRC="$HOME/.local/share/qylock-material-you-dark"
 THEME_NAME="material-you-dark"
 
-echo "== 1/4 Install dependency yang kurang (Qt5Compat.GraphicalEffects) =="
-sudo pacman -S --needed qt6-5compat
+echo "== 1/4 Install dependency yang kurang (Qt6 compat) =="
+sudo xbps-install -S qt6-5compat
 
 echo "== 2/4 Pasang tema =="
 sudo rm -rf "/usr/share/sddm/themes/$THEME_NAME"

@@ -1,6 +1,12 @@
-blesh 0.3.4-5
-localsend-bin 1.19.1-1
-papirus-folders 1.14.0-1
-paru-bin 2.2.1-1
-rushfetch 3.1.1-1
-rushfetch-debug 0.1.0-1
+# Void Linux tidak punya AUR / paru.
+# Semua paket di pkglist.txt tersedia di repo resmi Void:
+#   sudo xbps-install -Svu
+#   sudo xbps-install -S <paket>
+#
+# Untuk paket yang belum ada di repo, build lewat void-packages / xbps-src:
+#   git clone https://github.com/void-linux/void-packages.git ~/void-packages
+#   cd ~/void-packages && ./xbps-src binary-bootstrap
+#   ./xbps-src pkg <nama-paket>
+#   sudo xi <nama-paket>
+#
+# Tidak ada paket AUR yang perlu diinstal di repo ini.

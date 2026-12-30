@@ -1,37 +1,54 @@
-# Package checklist
+# Package checklist — Void Linux (glibc)
 
 [English](PACKAGES.en.md) · [Bahasa Indonesia](PACKAGES.md)
 
-Packages installed on the reference machine. Use this to set up a fresh Arch install.
+This repo targets **Void Linux glibc** (`x86_64`), **not Arch Linux**.
+All desktop packages come from the official Void repositories — no AUR / `paru`.
+
+## Prepare repositories
+
+```bash
+sudo xbps-install -Svu
+```
+
+Make sure `/etc/xbps.d/` uses the glibc repo (`https://repo-default.voidlinux.org/current`),
+not `/current/musl`. Verify:
+```bash
+xbps-query -Rs mangowc
+```
 
 ## Core desktop
 
 ```bash
-sudo pacman -S --needed \
-  mangowm waybar mako swaybg swaylock \
+sudo xbps-install -S \
+  mangowc waybar mako swaybg swaylock \
   foot fuzzel thunar thunar-archive-plugin \
   wf-recorder grim slurp wl-clipboard \
   playerctl wireplumber pipewire pipewire-pulse \
-  networkmanager sddm \
+  networkmanager sddm dbus elogind polkit \
   ttf-jetbrains-mono-nerd fish \
-  micro python jq
+  micro python3 jq xorg-server-xwayland
 ```
 
-> `grim` and `slurp` are used by `bin/shot`. `wl-clipboard` provides `wl-paste`/`wl-copy` for `clip-show` and the emoji picker. `wpctl` is a command from `wireplumber`, not a package.
+> **Important:** the Mango package on Void is **`mangowc`** (old name), not `mangowm`.
+> `wpctl` comes from `wireplumber`. `wl-copy`/`wl-paste` come from `wl-clipboard`.
+> `xorg-server-xwayland` is needed so X11 apps (Thunar, Librewolf, etc.) work under Wayland.
 
-## AUR / manual (via paru)
+## Optional / used by scripts in `extras/` and `bin/`
 
 ```bash
-paru -S --needed \
-  paru-bin localsend-bin \
-  papirus-folders pcsx2-latest-bin
+sudo xbps-install -S \
+  matugen localsend cliphist \
+  papirus-folders papirus-icon-theme \
+  ufw reflector btop htop \
+  librewolf xdg-desktop-portal xdg-desktop-portal-wlr \
+  xdg-user-dirs flatpak
 ```
 
-> `librewolf` is **not** AUR — it is in the official `extra` repo. `paru-bin` is the AUR package that provides the `paru` command.
+> `matugen` is used by `bin/apply-matugen` for dynamic wallpaper-based theming.
+> `cliphist` is used by `bin/clip-show` + `cliphist.service`.
 
-## Font
-
-Make sure the Nerd font renders correctly:
+## Fonts
 
 ```bash
 fc-cache -fv
@@ -40,81 +57,31 @@ fc-match "JetBrainsMono Nerd Font"
 
 Expected output: `JetBrainsMonoNerdFont-Regular.ttf`.
 
+## Building packages missing from the binary repo (xbps-src)
+
+```bash
+sudo xbps-install -S git base-devel
+git clone https://github.com/void-linux/void-packages.git ~/void-packages
+cd ~/void-packages
+./xbps-src binary-bootstrap
+./xbps-src pkg <package>
+sudo xi <package>
+```
+
 ## Umbriel v1 (rewrite variant)
 
-The Umbriel config lives in a separate repo: [`umbriel-dotfiles`](https://github.com/rwetyu912-stack/umbriel-dotfiles).
-
-It is available in the official `extra` repo (audit: `umbriel 1.0.0-1`, `xdg-desktop-portal-umbriel 1.0.0-2`, `noctalia 5.7.0-1`):
-
-```bash
-sudo pacman -S --needed umbriel xdg-desktop-portal-umbriel noctalia
-```
-
-Waybar 0.16.0+ already provides the `umbriel/workspaces` and `umbriel/window` modules (no patch needed).
-
-## Optional (for scripts in `extras/`)
-
-```bash
-sudo pacman -S --needed \
-  yazi rembg qt6-5compat   # yazi, rmbg, qylock SDDM theme
-```
-
-> On Arch the Python package is named `python` (provides `python3`). `rembg` can also be installed via `pipx install rembg`.
-
-## Package origins (audit results)
-
-Total **717 packages**:
-
-| Source | Count | Notes |
-|---|---|---|
-| `core` | 195 | base system packages |
-| `extra` | 510 | includes all desktop packages above |
-| `multilib` | 8 | 32-bit libraries (Steam, wine, etc.) |
-| AUR / manual | 4 | `paru-bin`, `localsend-bin`, `papirus-folders`, `pcsx2-latest-bin` |
-
-Active repos in `/etc/pacman.conf`: `core`, `extra`, `multilib`. Orphans: none.
-
-Check package origins:
-
-```bash
-pacman -Qn          # packages from official repos
-pacman -Qm          # foreign packages (AUR / manual)
-pacman -Sl          # list packages per repo
-```
-
-Example: `waybar`, `mako`, `mangowm`, `swaybg`, `foot`, `fuzzel`, `grim`, `slurp`, `matugen`, `librewolf`, `fish`, `ttf-jetbrains-mono-nerd` all come from `extra`.
-
-## Flatpak
-
-Flatpak 1.18.6 is installed, with one remote:
-
-| Remote | URL | Scope |
-|---|---|---|
-| `flathub` | `https://dl.flathub.org/repo/` | system |
-
-Installed Flatpak app:
-
-| App | Version | Origin |
-|---|---|---|
-| `org.vinegarhq.Sober` (Sober) | 1.8.0 | flathub |
-
-Runtimes installed alongside it (~4.1 GB in `/var/lib/flatpak`): `org.freedesktop.Platform`, `org.freedesktop.Platform.Compat.i386`, `org.freedesktop.Platform.GL.default` (several Mesa 26.2.7/26.2.8 + Extra + GL32 versions), `org.freedesktop.Platform.amd.amf`, `codecs-extra`, `org.gnome.Platform` 51, `org.kde.Platform`, `org.kde.KStyle.Adwaita`.
-
-Remove unused runtimes:
-
-```bash
-sudo flatpak uninstall --unused
-```
-
-Related user services: `flatpak-portal.service`, `flatpak-session-helper.service`, `flatpak-oci-authenticator.service` (static, started automatically).
+Umbriel config lives in a separate repo: [`umbriel-dotfiles`](https://github.com/rwetyu912-stack/umbriel-dotfiles).
 
 ## Quick verification
 
 ```bash
+command -v mangowc waybar mako swaybg
+xbps-query -Rs mangowc
 systemctl --user status waybar.service mako.service swaybg.service
 waybar --version
 mako --version
 swaybg --version
-pgrep -a swaybg   # should show ~/wallpaper/orange.png
-flatpak list --app
+pgrep -a swaybg   # should show ~/wallpaper/current.png
 ```
+
+If Mango still doesn't render after login, see [`TROUBLESHOOTING.md`](TROUBLESHOOTING.md).

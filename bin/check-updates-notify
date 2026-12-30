@@ -1,13 +1,11 @@
 #!/usr/bin/env bash
-# Cek update paket lalu notifikasi lewat mako (tanpa auto-install)
+# Cek update paket Void Linux lalu notifikasi lewat mako (tanpa auto-install)
 set -uo pipefail
 export PATH="$HOME/.local/bin:/usr/bin:$PATH"
 
-repo=$(checkupdates 2>/dev/null | grep -c . || true)
-aur=$(paru -Qu 2>/dev/null | grep -c . || true)
-total=$((repo + aur))
-
+total=$(xbps-install -un 2>/dev/null | grep -c '^\[' || true)
+# baris format xbps-install -un: [update] nama ...
 if (( total > 0 )); then
-    notify-send -u normal -i archlinux 'Arch update tersedia' \
-        "$repo paket repo, $aur paket AUR siap di-update. Jalankan: paru -Syu"
+    notify-send -u normal -i void-linux 'Void update tersedia' \
+        "$total paket siap di-update. Jalankan: sudo xbps-install -Syu"
 fi

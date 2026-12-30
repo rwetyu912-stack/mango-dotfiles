@@ -1,37 +1,54 @@
-# Package checklist
+# Checklist paket — Void Linux (glibc)
 
 [English](PACKAGES.en.md) · [Bahasa Indonesia](PACKAGES.md)
 
-Daftar paket yang terpasang di mesin referensi. Pakai ini kalau mau setup dari Arch bersih.
+Repo ini ditujukan untuk **Void Linux glibc** (`x86_64`), **bukan Arch Linux**.
+Semua paket desktop tersedia di repo resmi Void — tidak ada AUR / `paru`.
+
+## Persiapan repo
+
+```bash
+sudo xbps-install -Svu
+```
+
+Pastikan `/etc/xbps.d/` memakai repo glibc (`https://repo-default.voidlinux.org/current`),
+bukan `/current/musl`. Cek:
+```bash
+xbps-query -Rs mangowc
+```
 
 ## Inti desktop
 
 ```bash
-sudo pacman -S --needed \
-  mangowm waybar mako swaybg swaylock \
+sudo xbps-install -S \
+  mangowc waybar mako swaybg swaylock \
   foot fuzzel thunar thunar-archive-plugin \
   wf-recorder grim slurp wl-clipboard \
   playerctl wireplumber pipewire pipewire-pulse \
-  networkmanager sddm \
+  networkmanager sddm dbus elogind polkit \
   ttf-jetbrains-mono-nerd fish \
-  micro python jq
+  micro python3 jq xorg-server-xwayland
 ```
 
-> `grim` dan `slurp` dipakai `bin/shot`. `wl-clipboard` (`wl-paste`/`wl-copy`) dipakai `clip-show` dan emoji picker. `wpctl` itu command dari `wireplumber`, bukan nama paket. Di Arch, paket Python bernama `python` (menyediakan `python3`).
+> **Penting:** nama paket Mango di Void adalah **`mangowc`** (nama lama), bukan `mangowm`.
+> `wpctl` berasal dari paket `wireplumber`. `wl-copy`/`wl-paste` dari `wl-clipboard`.
+> `xorg-server-xwayland` dibutuhkan supaya app X11 (Thunar, Librewolf, dll) bisa jalan di Wayland.
 
-## AUR / manual (via paru)
+## Opsional / sesuai script di `extras/` dan `bin/`
 
 ```bash
-paru -S --needed \
-  paru-bin localsend-bin \
-  papirus-folders pcsx2-latest-bin
+sudo xbps-install -S \
+  matugen localsend cliphist \
+  papirus-folders papirus-icon-theme \
+  ufw reflector btop htop \
+  librewolf xdg-desktop-portal xdg-desktop-portal-wlr \
+  xdg-user-dirs flatpak
 ```
 
-> `librewolf` **bukan** AUR — paketnya tersedia di repo official `extra`. `paru-bin` adalah paket AUR yang menyediakan command `paru`.
+> `matugen` dipakai `bin/apply-matugen` untuk tema dinamis dari wallpaper.
+> `cliphist` dipakai `bin/clip-show` + `cliphist.service`.
 
 ## Font
-
-Pastikan font Nerd bisa dirender:
 
 ```bash
 fc-cache -fv
@@ -40,79 +57,33 @@ fc-match "JetBrainsMono Nerd Font"
 
 Output yang diharapkan: `JetBrainsMonoNerdFont-Regular.ttf`.
 
+## Build paket yang belum ada di repo (xbps-src)
+
+Kalau suatu paket belum tersedia di binary repo Void:
+
+```bash
+sudo xbps-install -S git base-devel
+git clone https://github.com/void-linux/void-packages.git ~/void-packages
+cd ~/void-packages
+./xbps-src binary-bootstrap
+./xbps-src pkg <nama-paket>
+sudo xi <nama-paket>
+```
+
 ## Umbriel v1 (varian rewrite)
 
 Config Umbriel ada di repo terpisah: [`umbriel-dotfiles`](https://github.com/rwetyu912-stack/umbriel-dotfiles).
 
-Sudah tersedia di repo official `extra` (audit: `umbriel 1.0.0-1`, `xdg-desktop-portal-umbriel 1.0.0-2`, `noctalia 5.7.0-1`):
-
-```bash
-sudo pacman -S --needed umbriel xdg-desktop-portal-umbriel noctalia
-```
-
-Waybar 0.16.0+ sudah menyediakan module `umbriel/workspaces` dan `umbriel/window` (tidak perlu patch).
-
-## Opsional (sesuai script di `extras/`)
-
-```bash
-sudo pacman -S --needed \
-  yazi rembg qt6-5compat   # yazi, rmbg, tema SDDM qylock
-```
-
-## Asal paket (hasil audit)
-
-Total **717 paket**:
-
-| Sumber | Jumlah | Keterangan |
-|---|---|---|
-| `core` | 195 | paket dasar sistem |
-| `extra` | 510 | termasuk semua paket desktop di atas |
-| `multilib` | 8 | library 32-bit (Steam, wine, dst) |
-| AUR / manual | 4 | `paru-bin`, `localsend-bin`, `papirus-folders`, `pcsx2-latest-bin` |
-
-Repo yang aktif di `/etc/pacman.conf`: `core`, `extra`, `multilib`. Orphan: tidak ada.
-
-Cek asal paket:
-
-```bash
-pacman -Qn          # paket dari repo official
-pacman -Qm          # paket asing (AUR / manual)
-pacman -Sl          # daftar paket per repo
-```
-
-Contoh: `waybar`, `mako`, `mangowm`, `swaybg`, `foot`, `fuzzel`, `grim`, `slurp`, `matugen`, `librewolf`, `fish`, `ttf-jetbrains-mono-nerd` semuanya dari `extra`.
-
-## Flatpak
-
-Flatpak 1.18.6 terpasang, dengan satu remote:
-
-| Remote | URL | Scope |
-|---|---|---|
-| `flathub` | `https://dl.flathub.org/repo/` | system |
-
-Aplikasi Flatpak yang terpasang:
-
-| App | Versi | Origin |
-|---|---|---|
-| `org.vinegarhq.Sober` (Sober) | 1.8.0 | flathub |
-
-Runtime yang ikut ke-install (total ~4.1 GB di `/var/lib/flatpak`): `org.freedesktop.Platform`, `org.freedesktop.Platform.Compat.i386`, `org.freedesktop.Platform.GL.default` (beberapa versi Mesa 26.2.7/26.2.8 + Extra + GL32), `org.freedesktop.Platform.amd.amf`, `codecs-extra`, `org.gnome.Platform` 51, `org.kde.Platform`, `org.kde.KStyle.Adwaita`.
-
-Bersihkan runtime yang nggak dipakai:
-
-```bash
-sudo flatpak uninstall --unused
-```
-
-Service user yang terkait: `flatpak-portal.service`, `flatpak-session-helper.service`, `flatpak-oci-authenticator.service` (static, otomatis).
-
 ## Verifikasi cepat
 
 ```bash
+command -v mangowc waybar mako swaybg
+xbps-query -Rs mangowc
 systemctl --user status waybar.service mako.service swaybg.service
 waybar --version
 mako --version
 swaybg --version
-pgrep -a swaybg   # harus showing ~/wallpaper/orange.png
-flatpak list --app
+pgrep -a swaybg   # harus showing ~/wallpaper/current.png
 ```
+
+Kalau Mango belum muncul setelah login, baca [`TROUBLESHOOTING.md`](TROUBLESHOOTING.md).

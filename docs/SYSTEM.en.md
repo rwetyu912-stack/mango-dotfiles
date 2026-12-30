@@ -2,7 +2,9 @@
 
 [English](SYSTEM.en.md) · [Bahasa Indonesia](SYSTEM.md)
 
-Audit results of the machine used to build this repo. Use it as a reference when reproducing the setup on another PC/laptop.
+> **Note:** this is an archive of the old **Arch Linux** reference machine where this repo was originally created.
+> The repo now targets **Void Linux glibc** — for current setup see [`PACKAGES.en.md`](PACKAGES.en.md)
+> and [`TROUBLESHOOTING.en.md`](TROUBLESHOOTING.en.md). Version numbers and package origins below no longer apply to Void.
 
 ## Machine
 

@@ -2,7 +2,7 @@
 
 [English](README.en.md) · [Bahasa Indonesia](README.md)
 
-[![Arch Linux](https://img.shields.io/badge/Arch%20Linux-rolling-1794d5?logo=archlinux&logoColor=white)](https://archlinux.org/) [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+[![Void Linux](https://img.shields.io/badge/Void%20Linux-glibc-4786b3?logo=voidlinux&logoColor=white)](https://voidlinux.org/) [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 
 Kumpulan config desktop **MangoWC + Waybar + Mako** dengan tema flat warna **orange** (sinkron dari `orange.png`), plus varian **rewrite untuk Umbriel v1** (compositor dari Noctalia).
 
@@ -35,7 +35,8 @@ install.sh
 ## Dokumentasi
 
 - [`docs/SYSTEM.md`](docs/SYSTEM.md) — spesifikasi mesin, versi paket, service, peta config, daftar script
-- [`docs/PACKAGES.md`](docs/PACKAGES.md) — checklist paket untuk setup dari Arch bersih
+- [`docs/PACKAGES.md`](docs/PACKAGES.md) — checklist paket untuk setup dari Void Linux glibc bersih
+- [`docs/TROUBLESHOOTING.md`](docs/TROUBLESHOOTING.md) — Mango nggak render, session Wayland, dependency kurang
 - [`umbriel-dotfiles`](https://github.com/rwetyu912-stack/umbriel-dotfiles) — rewrite untuk Umbriel v1 (repo terpisah)
 - [`opencode-memory`](https://github.com/rwetyu912-stack/opencode-memory) — arsip memory + chat OpenCode (`restore.sh`)
 
@@ -69,16 +70,19 @@ cd mango-dotfiles
 
 Script ini akan:
 
+- menolak install kalau bukan Void Linux (guard distro)
 - backup config lama ke `~/.config-backup-<timestamp>/`
-- menyalin config + script, mengganti path `/home/topi` otomatis ke `$HOME`
-- copy wallpaper ke `~/wallpaper/orange.png`
-- `daemon-reload` + `enable --now` service `waybar`, `mako`, `swaybg`
+- menyalin config + semua script + semua unit systemd user, mengganti path lama otomatis ke `$HOME`
+- copy wallpaper ke `~/wallpaper/` + symlink `current.png`
+- `daemon-reload` + `enable --now` service `waybar`, `mako`, `swaybg`, `cliphist` + timer
 
-**Catatan:** jalankan dari dalam session Wayland/MangoWC (biar `systemctl --user` aktif).
+**Catatan:** jalankan dari dalam session Wayland/Mango (biar `systemctl --user` aktif).
+Nama paket Mango di Void adalah **`mangowc`** (bukan `mangowm`): `sudo xbps-install -S mangowc`.
 
 ## Dependensi
 
-- `waybar`, `mako`, `swaybg`, `mangowc`
+- `mangowc`, `waybar`, `mako`, `swaybg`, `xorg-server-xwayland`
+- `xbps-install -Svu` → lihat [`docs/PACKAGES.md`](docs/PACKAGES.md)
 - Font: **JetBrainsMono Nerd Font**
 - Screenshot: `grim` + `slurp`
 - Script pendukung: `wf-recorder`, `wl-copy`, `librewolf`, `thunar`, `foot`, `makoctl`, `python3`
